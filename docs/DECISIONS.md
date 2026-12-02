@@ -1,0 +1,20 @@
+# Decisions
+
+Newest first. Each line: date · decision · who decided.
+
+| Date | Decision | By |
+| --- | --- | --- |
+| 2026-12-02 | Repository `color-vision`, public, MIT license | Shawn |
+| 2026-12-02 | Hosting on GitHub Pages | Shawn, Rafaela |
+| 2026-12-02 | Family testing on Android; iPhone checked separately | Shawn, Luciela |
+| 2026-12-02 | Public from the start, with no identifying personal data | Shawn, Luciela |
+| 2026-12-02 | Languages: Spanish, Catalan, English | Shawn |
+| 2026-12-02 | Phase 1 includes protan, deutan, tritan, a severity slider and a share link | Shawn |
+| 2026-12-02 | Screening moved to a separate research and regulatory track | Luciela, Shawn |
+| 2026-12-02 | Three separate settings: clinically reported, simulator, Help | Luciela |
+| 2026-12-02 | Help order: tap to name and find a color first; enhancement experimental | Luciela |
+| 2026-12-02 | Stack: TypeScript, Vite, WebGL | Luciela |
+
+## Open
+
+- Final app name (working names: color-vision, Prisma)
