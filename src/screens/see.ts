@@ -17,6 +17,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         <a href="#/" class="see-back" data-i18n="seeBack"></a>
         <h1 id="see-title" class="sr-only" data-i18n="seeTitle"></h1>
         <p id="see-status" class="see-status"></p>
+        <button id="see-fullscreen" type="button" aria-pressed="false" hidden></button>
         <button id="camera-toggle" type="button"></button>
       </header>
       <div class="camera-stage" id="camera-stage">
@@ -39,6 +40,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
       </div>
       <video id="camera-video" class="source-video" autoplay muted playsinline aria-hidden="true"></video>
       <div class="see-controls">
+        <p id="fullscreen-note" class="control-hint" role="status" aria-live="polite" hidden></p>
         <fieldset class="mode-controls"><legend data-i18n="seeCompare"></legend>
           <div class="segmented">
             <button type="button" data-mode="split" data-i18n="seeSplit" aria-pressed="true"></button>
@@ -69,6 +71,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
       </div>
     </section>`;
   const get = <T extends HTMLElement>(id: string) => root.querySelector<T>('#' + id)!;
+  const screen = root.querySelector<HTMLElement>('.see-screen')!;
   let canvas = get<HTMLCanvasElement>('camera-canvas');
   const video = get<HTMLVideoElement>('camera-video');
   video.muted = true;
@@ -77,6 +80,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   const divider = get('split-divider');
   const strengthInput = get<HTMLInputElement>('see-strength');
   const toggle = get<HTMLButtonElement>('camera-toggle');
+  const fullscreenButton = get<HTMLButtonElement>('see-fullscreen');
   const events = new AbortController();
   const signal = events.signal;
   let language = initialLanguage;
@@ -92,6 +96,51 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let graphicsError: TranslationKey | undefined;
   let stopFrames: (() => void) | undefined;
   let fpsTimer: ReturnType<typeof setInterval> | undefined;
+  let fullscreenPending = false;
+  let fullscreenFailed = false;
+
+  function layoutImage(): void {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    let frameWidth = width, frameHeight = height;
+    if (matchMedia('(orientation: landscape)').matches && video.videoWidth && video.videoHeight) {
+      const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
+      frameWidth = video.videoWidth * scale;
+      frameHeight = video.videoHeight * scale;
+    }
+    // The overlay and shader share this box, excluding any contain letterboxing.
+    image.style.width = frameWidth + 'px';
+    image.style.height = frameHeight + 'px';
+  }
+
+  function updateFullscreen(): void {
+    const supported = document.fullscreenEnabled && typeof screen.requestFullscreen === 'function' &&
+      typeof document.exitFullscreen === 'function';
+    const active = document.fullscreenElement === screen;
+    fullscreenButton.hidden = !supported;
+    fullscreenButton.disabled = fullscreenPending;
+    fullscreenButton.textContent = dictionaries[language][active ? 'seeExitFullscreen' : 'seeFullscreen'];
+    fullscreenButton.setAttribute('aria-pressed', String(active));
+    get('fullscreen-note').hidden = !fullscreenFailed;
+    get('fullscreen-note').textContent = fullscreenFailed ? dictionaries[language].seeFullscreenError : '';
+  }
+
+  async function toggleFullscreen(): Promise<void> {
+    if (fullscreenPending || disposed) return;
+    fullscreenPending = true;
+    fullscreenFailed = false;
+    updateFullscreen();
+    try {
+      if (document.fullscreenElement === screen) await document.exitFullscreen();
+      else {
+        await screen.requestFullscreen({ navigationUI: 'hide' });
+        if (disposed && document.fullscreenElement === screen) await document.exitFullscreen();
+      }
+    } catch { if (!disposed) fullscreenFailed = true; }
+    finally {
+      fullscreenPending = false;
+      if (!disposed) { updateFullscreen(); layoutImage(); }
+    }
+  }
 
   function redraw(): boolean {
     if (!hasFrame || !renderer || contextLost) return false;
@@ -102,6 +151,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }
 
   function update(): void {
+    layoutImage();
+    updateFullscreen();
     const d = dictionaries[language];
     get('see-status').textContent = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
       d[type === 'protan' ? 'testProtan' : type === 'deutan' ? 'testDeutan' : 'testTritan'] +
@@ -170,6 +221,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         const height = Math.max(1, Math.round(video.videoHeight * scale));
         if (canvas.width !== width || canvas.height !== height) {
           renderer.resize(width, height);
+          layoutImage();
         }
         renderer.uploadSource(video);
         const first = !hasFrame;
@@ -224,6 +276,12 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     if (state.kind === 'starting' || state.kind === 'live' || state.kind === 'paused') controller.stop();
     else void controller.start();
   }, { signal });
+  fullscreenButton.addEventListener('click', () => { void toggleFullscreen(); }, { signal });
+  document.addEventListener('fullscreenchange', () => {
+    if (disposed) return;
+    fullscreenFailed = false;
+    update();
+  }, { signal });
   get('camera-retry').addEventListener('click', () => {
     if (graphicsError && !initializeRenderer()) return;
     void controller.start();
@@ -274,6 +332,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
 
   const observer = new ResizeObserver(update);
   observer.observe(stage);
+  video.addEventListener('resize', update, { signal });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) controller.hide(); else controller.show();
   }, { signal });
@@ -286,6 +345,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     setLanguage(next: Language) { language = next; update(); },
     dispose() {
       disposed = true;
+      if (document.fullscreenElement === screen) void document.exitFullscreen().catch(() => {});
       events.abort();
       observer.disconnect();
       controller.dispose();

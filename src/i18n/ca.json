@@ -103,5 +103,8 @@
   "testVideoFailed": "Les càrregues de vídeo i píxels difereixen en més d'1.",
   "testVideoUnavailable": "La comprovació de vídeo no està disponible aquí. Continua sense verificar.",
   "testPartial": "Referències correctes; falta verificar la càrrega de vídeo.",
-  "seeOriginalStatus": "Original · sense simulació"
+  "seeOriginalStatus": "Original · sense simulació",
+  "seeFullscreen": "Pantalla completa",
+  "seeExitFullscreen": "Sortir de pantalla completa",
+  "seeFullscreenError": "No s'ha pogut canviar la pantalla completa. Torna-ho a provar."
 }

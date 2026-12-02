@@ -103,5 +103,8 @@
   "testVideoFailed": "Video and pixel uploads differ by more than 1.",
   "testVideoUnavailable": "Video upload check unavailable here. It remains unverified.",
   "testPartial": "Reference cases passed; video upload remains unverified.",
-  "seeOriginalStatus": "Original · no simulation"
+  "seeOriginalStatus": "Original · no simulation",
+  "seeFullscreen": "Full screen",
+  "seeExitFullscreen": "Exit full screen",
+  "seeFullscreenError": "Full screen couldn't be changed. Try again."
 }

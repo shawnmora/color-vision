@@ -39,3 +39,15 @@ Following Shawn's phone feedback, Hold was replaced by persistent Split / Full /
 At 390 × 844 and 320 × 640, the portrait canvas filled the preview width (390 and 320 CSS pixels respectively), both split labels stayed inside, and there was no horizontal page overflow. At 320 × 640 the controls scrolled independently to the strength slider and camera details while the preview remained visible. At 844 × 390, controls sat beside the preview; a 1280 × 720 synthetic source retained its aspect ratio. Controls reported `user-select: none`; `-webkit-touch-callout: none` is included for touch browsers. No Hold control or hint remained in the DOM, and no console errors/warnings were recorded.
 
 The updated screenshot uses synthetic portrait video. Tall source frames are centre-cropped vertically to fill the preview width without stretching. These browser checks do not replace checking Android long-press behavior, real camera use or N1 on the phones.
+
+## Landscape and full screen
+
+Shawn's next Android screenshot showed that landscape needed to contain the whole frame and leave more space for the picture. Landscape now contains the source without cropping. At 844 × 300, the toolbar measured 49 CSS pixels high, the side panel 286.95 px (34%), and the 1280 × 720 synthetic frame 446.22 × 250.98 px, wholly inside the preview. At 640 × 280, the panel used its 260 px minimum and the frame measured 380 × 213.75 px. Type buttons were 44 px high with subtitles hidden. There was no horizontal page overflow. The landscape screenshot shows all four corner markers.
+
+A portrait source in landscape was also contained completely (141.19 × 251 px); rotating the viewport to 390 × 844 restored full-width portrait display (390 px), with vertical cropping and no stretching.
+
+Full screen is requested only by button, using the standard API, with labels in all three languages. A simulated unavailable API hid the button; simulated entry, native-exit events and leaving See updated state and released owned full screen without changing the route/settings unnecessarily. The embedded desktop browser rejected an actual native request with `TypeError: not granted`; the app showed its translated retry message and the camera remained usable. Native Chrome verification could not be completed because app access timed out. Native Android full-screen entry, Back-gesture exit and rotation therefore remain **unverified** here.
+
+- [ ] On Android, enter Full screen, rotate, and check that landscape still shows the whole camera frame.
+- [ ] Press the Android Back gesture/button: full screen exits, See remains usable with the same settings, and Full screen can be entered again.
+- [ ] Exit using the app button; then enter again and use Home: full screen exits and camera tracks stop.

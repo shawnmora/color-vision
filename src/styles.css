@@ -102,16 +102,18 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .see-open .page { max-width: none; padding: 0; }
 .see-open .page > .header, .see-open .footer { display: none; }
 .see-open { overflow: hidden; }
-.see-screen { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; background: #f5f3ed; overflow: hidden; }
+.see-screen { width: 100%; height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #f5f3ed; overflow: hidden; }
+.see-screen:fullscreen { width: 100%; height: 100%; }
+.see-screen::backdrop { background: #14202d; }
 .see-toolbar { z-index: 3; background: #f5f3ed; display: flex; align-items: center; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid #aeb8b6; }
 .see-back { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .see-status { flex: 1; margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
 .see-screen button { font: inherit; font-size: 16px; line-height: 1.3; min-height: 44px; border: 1px solid #718a81; border-radius: 7px; padding: 9px 14px; background: #faf9f5; color: #233346; cursor: pointer; }
 .see-screen button, .see-toolbar, .see-controls { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .camera-stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; background: #14202d; overflow: hidden; }
-.camera-image { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; }
-/* Fit the source width, preserving aspect ratio. Tall video is cropped vertically,
-   so the shader and divider always share the visible horizontal coordinate space. */
+.camera-image { position: relative; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; }
+/* Portrait fills width with vertical cropping. In landscape, layoutImage() sizes
+   this box to contain the WHOLE frame; the divider stays aligned to that box. */
 .camera-image canvas { position: absolute; top: 50%; left: 0; transform: translateY(-50%); display: block; width: 100%; height: auto; }
 .split-labels { position: absolute; inset: 10px 8px auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; pointer-events: none; }
 .split-labels span { min-width: 0; max-width: 100%; justify-self: start; overflow-wrap: anywhere; background: #14202d; color: white; border-radius: 4px; padding: 3px 8px; font-size: 16px; line-height: 1.4; }
@@ -150,8 +152,22 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
   .segmented { gap: 6px; }
   .mode-controls button { padding: 8px 6px; }
 }
-@media (orientation: landscape) and (min-width: 600px) {
-  .see-screen { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); grid-template-rows: auto minmax(0, 1fr); }
+@media (orientation: landscape) {
+  .see-toolbar { flex-wrap: nowrap; gap: 8px; padding: 2px max(8px, env(safe-area-inset-right)) 2px max(8px, env(safe-area-inset-left)); }
+  .see-back { flex: 0 0 auto; }
+  .see-status { order: 0; flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .see-toolbar button { flex-shrink: 0; padding: 6px 10px; white-space: nowrap; }
+  .see-controls { padding: 8px 10px max(8px, env(safe-area-inset-bottom)); }
+  .see-controls .segmented { gap: 4px; }
+  .see-controls .segmented button { padding: 8px 6px; }
+  .see-controls .mode-controls button { padding: 8px 2px; }
+  .type-controls button { justify-content: center; padding: 8px 6px; }
+  .type-controls button span { display: none; }
+  .see-controls fieldset { margin-bottom: 6px; }
+  .see-controls legend { margin-bottom: 2px; }
+}
+@media (orientation: landscape) and (min-width: 560px) {
+  .see-screen { grid-template-columns: minmax(0, 1fr) minmax(260px, 34%); grid-template-rows: auto minmax(0, 1fr); }
   .see-toolbar { grid-column: 1 / -1; }
   .see-controls { height: 100%; max-height: none; border-left: 1px solid #aeb8b6; }
 }

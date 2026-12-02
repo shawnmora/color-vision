@@ -4,6 +4,7 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-02 | Portrait fills width; landscape fits the whole frame; full screen on See. | Shawn |
 | 2026-12-02 | Hold replaced by an Original option (Shawn). Original stays on until Split or Full is selected and shows "Original · no simulation"; controls disable text selection and touch callouts | Shawn |
 | 2026-12-02 | Keep the preview visible while controls scroll independently; fill portrait width without distortion and contain split labels | Luciela, following Shawn's phone feedback |
 | 2026-12-02 | Step 4 uploads video directly, disables WebGL browser color conversion, checks decoded still-video parity, and counts processed source frames for N1; no camera-frame cache | Luciela, following Rafaela's PR #5 review |
