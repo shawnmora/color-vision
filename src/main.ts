@@ -11,11 +11,13 @@ const home = main?.innerHTML ?? '';
 let language: Language = initialLanguage(navigator.languages);
 let card: TestCard | undefined;
 let routeGeneration = 0;
+let currentRoute = 'home';
 
 function renderLanguage(): void {
   const dictionary = dictionaries[language];
   document.documentElement.lang = language;
-  document.title = card ? dictionary.testPageTitle : dictionary.pageTitle;
+  document.title = currentRoute === 'see' ? dictionary.seePageTitle :
+    currentRoute === 'test' ? dictionary.testPageTitle : dictionary.pageTitle;
   document.querySelector<HTMLMetaElement>('meta[name="description"]')
     ?.setAttribute('content', dictionary.pageDescription);
   for (const element of document.querySelectorAll<HTMLElement>('[data-i18n]')) {
@@ -30,15 +32,18 @@ async function renderRoute(): Promise<void> {
   const route = routeFromHash(location.hash);
   if (!main || route === undefined) return;
   const active = ++routeGeneration;
+  currentRoute = route;
   card?.dispose();
   card = undefined;
-  main.innerHTML = route === 'test' ? '<p data-i18n="testLoading"></p>' : home;
+  document.body.classList.toggle('see-open', route === 'see');
+  main.innerHTML = route !== 'home' ? '<p data-i18n="screenLoading"></p>' : home;
   renderLanguage();
-  if (route === 'test') {
+  if (route !== 'home') {
     try {
-      const { mountTestCard } = await import('./screens/testcard.ts');
+      const mount = route === 'test' ? (await import('./screens/testcard.ts')).mountTestCard :
+        (await import('./screens/see.ts')).mountSee;
       if (active !== routeGeneration) return;
-      card = mountTestCard(main, language);
+      card = mount(main, language);
       renderLanguage();
     } catch {
       if (active !== routeGeneration) return;

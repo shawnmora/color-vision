@@ -4,6 +4,9 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-02 | Step 4 uploads video directly, disables WebGL browser color conversion, checks decoded still-video parity, and counts processed source frames for N1; no camera-frame cache | Luciela, following Rafaela's PR #5 review |
+| 2026-12-02 | Freeze and photo recovery remain step 5; intermediate camera errors clearly say photo support comes next | Luciela, following the work-plan split |
+| 2026-12-02 | T2 accepted on both family Android phones: 384/384, largest difference 1, highp (reported by Shawn); camera N1 remains a separate device check | Shawn |
 | 2026-12-02 | Simulator wording: "Original"/"Full" slider ends, generic "Partial simulation"/"Full simulation" labels, and "Share simulation settings" (settings only, no image) | Luciela, Rafaela |
 | 2026-12-02 | UI says "simulation strength", never "severity" | Luciela, Rafaela |
 | 2026-12-02 | A valid share link wins over saved settings but doesn't overwrite them | Luciela, Rafaela |
