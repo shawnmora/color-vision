@@ -1,24 +1,26 @@
 # Phase 1 spec: See + Learn
 
-Version 1.0 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
+Version 1.1 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
 
 Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catalan and English. It is done when the gate at the end passes. Anything not listed here is out of scope (see [SPEC.md](SPEC.md)).
+
+**Wording rule:** the app talks about **simulation strength**, never "severity". Strength is a setting of the model. It does not measure anyone's vision. ("Severity" is the term in the source papers, so it may appear in code comments that cite them.)
 
 ## 1. Screens
 
 | Screen | Route | Purpose |
 | --- | --- | --- |
-| Home | `#` | App name, one-line purpose, two large buttons: **See** and **Learn**. Language switch. Link to About. |
-| See | `#see` | Full-screen camera (or photo) with the simulation and its controls |
-| Learn | `#learn`, `#learn/families`, `#learn/teachers` | Three short pages: what daltonism is, 5 tips for families, 5 tips for teachers |
-| About | `#about` | What the app is and isn't, privacy, sources and credits |
-| Test card | `#test` | Developer page: CPU and GPU results side by side for the reference colors, with the largest difference shown as a number |
+| Home | `#/` | App name, one-line purpose, two large buttons: **See** and **Learn**. Language switch. Link to About. |
+| See | `#/see` | Full-screen camera (or photo) with the simulation and its controls |
+| Learn | `#/learn`, `#/learn/families`, `#/learn/teachers` | Three short pages: what daltonism is, 5 tips for families, 5 tips for teachers |
+| About | `#/about` | What the app is and isn't, privacy, sources and credits |
+| Test card | `#/test` | Developer page: CPU and GPU results side by side for the reference colors, the largest difference as a number, and a frame counter |
 
 ### See screen
 
-- **Top bar:** back button, and a label that always shows what you're looking at, e.g. "Approximation · Deutan · 100%". The word "Approximation" never disappears.
-- **Type selector:** three buttons, each with a word and never color alone: Protan, Deutan, Tritan. Each has a short plain-language subtitle in the translation files (for example "reds look darker", "red and green mix up", "blue and yellow mix up").
-- **Severity slider:** 0–100 in steps of 10, labeled "Mild" at the low end and "Full" at the high end, with the value shown as a number.
+- **Status label:** always visible at the top, e.g. "Approximation · Deutan · strength 100%". The word "Approximation" never disappears.
+- **Type selector:** three buttons with words, never color alone: Protan, Deutan, Tritan. Each has a short plain-language subtitle in the translation files, e.g. "reds look darker", "red and green mix up", "blue and yellow mix up".
+- **Strength slider:** "Simulation strength", 0–100 in steps of 10, with the number shown. End labels: "Weaker" and "Full". At 100 the subtitle under the slider reads "Full simulation (dichromacy)", and between 10 and 90 it reads "Partial simulation (anomalous trichromacy)". 0 shows the original image and the subtitle "No simulation".
 - **Compare modes:**
   - **Split:** a draggable vertical divider, original on the left, simulated on the right. Both sides labeled in words.
   - **Full:** simulated only.
@@ -26,30 +28,44 @@ Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catal
 - **Freeze:** stops on the current frame. Pressing again resumes.
 - **Photo:** opens the gallery and simulates a chosen image instead of the camera.
 - **Share:** shares a link to this view (section 4).
-- **Defaults:** Deutan, 100%, Split. The last settings are remembered on the device.
+- **Defaults:** Deutan, strength 100, Split.
 
-### Empty and error states
+### Camera lifecycle
 
-- **Camera permission denied or no camera:** a short message in plain words, plus the Photo button. Never a blank screen.
-- **WebGL unavailable:** the message "This phone can't run the live view", plus Photo, which uses the CPU path.
-- **App switched or phone locked:** stop the camera tracks; restart them when the page is visible again.
+The camera runs only while the See screen is visible, live and not frozen.
+
+| Event | What happens |
+| --- | --- |
+| Enter See | Request the rear camera (`facingMode: "environment"`, ideal 1280×720). Show "Starting camera…" while waiting. |
+| Permission granted | Live view starts. |
+| `NotAllowedError` (denied) | Message: "Camera access is off. You can still use a photo." Show the Photo button and a short hint on how to allow the camera. Don't ask again by itself. |
+| `NotFoundError` (no camera) | Message: "No camera found." Show the Photo button. |
+| `NotReadableError` (camera busy) | Message: "The camera is being used by another app." Show a **Try again** button. |
+| Page hidden (`visibilitychange`, or `pagehide`) | Stop every track and release the camera. Remember that the camera was live. |
+| Page visible again | If the camera was live and the view isn't frozen, request it again, once. If that fails, show the message for the error plus **Try again**. Never retry in a loop. |
+| Track ends on its own (`ended` event) | Same as page visible again: one automatic restart, then **Try again**. |
+| Freeze | Keep the last frame on screen, then stop the tracks. Resume requests the camera again. |
+| Photo chosen | Stop the tracks and show the photo. A **Back to camera** button requests the camera again. |
+| Leave See (any route change) | Stop every track. |
+
+**WebGL unavailable:** show "This phone can't run the live view" and offer Photo, which uses the CPU path.
 
 ## 2. Color pipeline (exact)
 
 All matrices act on **linear-light sRGB**. Per pixel:
 
 1. Decode sRGB to linear: `c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ^ 2.4`
-2. Simulate (below).
+2. Simulate (below), with strength `s` in [0, 1].
 3. Clamp to [0, 1].
 4. Encode to sRGB: `c <= 0.0031308 ? 12.92 * c : 1.055 * c ^ (1 / 2.4) - 0.055`
 
-The constants are in [`data/cvd-constants.json`](../data/cvd-constants.json), generated by [`tools/generate_cvd_data.py`](../tools/generate_cvd_data.py) from published sources. Don't retype them by hand; load or import the JSON.
+The constants are in [`data/cvd-constants.json`](../data/cvd-constants.json), generated by [`tools/generate_cvd_data.py`](../tools/generate_cvd_data.py) from published sources. Don't retype them by hand; import the JSON.
 
 ### Protan and deutan: Machado, Oliveira & Fernandes (2009)
 
-- `protan` and `deutan` each hold 11 matrices (3×3, row-major) for severity 0.0, 0.1 … 1.0.
-- For severity `s` in [0, 1]: `lo = floor(s * 10)`, `hi = min(lo + 1, 10)`, `t = s * 10 - lo`, `M = (1 - t) * M[lo] + t * M[hi]`, then `out = M × in`.
-- Note: the DaltonLens Python package computes `t` differently for severities between grid points. Don't copy that line. The reference vectors use grid severities only, so both implementations agree there.
+- `protan` and `deutan` each hold 11 matrices (3×3, row-major) for strengths 0.0, 0.1 … 1.0 (the `strengths` array).
+- For `s`: `lo = floor(s * 10)`, `hi = min(lo + 1, 10)`, `t = s * 10 - lo`, `M = (1 - t) * M[lo] + t * M[hi]`, then `out = M × in`.
+- Note: the DaltonLens Python package computes `t` differently between grid points. Don't copy that line. Grid strengths are checked against DaltonLens; off-grid strengths are checked against the interpolation identity (section 3).
 
 ### Tritan: Brettel, Viénot & Mollon (1997)
 
@@ -57,48 +73,83 @@ The constants are in [`data/cvd-constants.json`](../data/cvd-constants.json), ge
 2. If `dot(lms, separationPlaneNormal) >= 0`, use `projectionOnPlane1`; otherwise use `projectionOnPlane2`.
 3. Replace only the S component: `lms.s = dot(projection, lms)`
 4. `sim = linearRgbFromLms × lms`
-5. Severity: `out = s * sim + (1 - s) * rgb`. This linear blend is an approximation for partial tritan.
+5. Strength: `out = s * sim + (1 - s) * rgb`. This linear blend is an approximation for partial tritan.
 
 ### Shader notes
 
 - Video textures arrive sRGB-encoded. Decode in the fragment shader using the piecewise formula, not a 2.2 gamma.
 - Use `highp` floats in the fragment shader. If the device only offers `mediump`, log it and still run.
+- At strength 0, skip the simulation entirely, so the output is exactly the input.
 - Split view: a uniform `u_split` (0–1 across the width). Pixels left of it are drawn unprocessed. The divider line and its labels are HTML on top, not shader.
 - Keep a CPU implementation (`src/color/`) for tests, the test card, and the photo path on devices without WebGL.
 
 ## 3. Reference tests
 
-[`test/fixtures/cvd-reference-vectors.json`](../test/fixtures/cvd-reference-vectors.json) has 144 cases: 16 named colors × 3 types × severities 0.3, 0.6 and 1.0, as 8-bit sRGB in and out. Our Python pipeline matched DaltonLens's independent implementation within 1 step on every channel.
+[`test/fixtures/cvd-reference-vectors.json`](../test/fixtures/cvd-reference-vectors.json) has 384 cases, all 8-bit sRGB in and out, for 16 named colors × 3 types:
+
+| Check | Strengths | Cases | How the expected values were verified |
+| --- | --- | --- | --- |
+| `grid` | 0.3, 0.6, 1.0 | 144 | Against DaltonLens's independent implementation; largest difference 1 |
+| `off-grid` | 0.05, 0.53, 0.55, 0.95 | 192 | Interpolation identity: the linear-light result equals the blend of the two neighboring grid results, and each channel lies between them |
+| `zero` | 0.0 | 48 | Must equal the input exactly |
+
+The generator runs every check before writing. If any check fails, it exits with an error and leaves the files untouched. `python tools/generate_cvd_data.py --check` runs the checks without writing.
 
 | Test | Checks | Pass |
 | --- | --- | --- |
-| T1 | CPU implementation against all 144 vectors | Each channel within 1 |
-| T2 | GPU against CPU, on the `#test` card | Largest difference within 1, read on Shawn's Android phone in Chrome |
-| T3 | Share link: round trip plus invalid input (section 4) | All cases |
-| T4 | Translation parity: every key in `es.json` exists in `ca.json` and `en.json`, with no empty strings | All keys |
+| T1 | CPU implementation against all 384 vectors | Each channel within 1; `zero` cases exact |
+| T2 | GPU against CPU, on the `#/test` card | Largest difference within 1, read on Shawn's Android phone in Chrome |
+| T3 | Share link: every case in section 4 | All cases |
+| T4 | Translation parity: every key in `es.json` exists in `ca.json` and `en.json`, with no empty strings | Runs in CI from PR 1 |
 
 ## 4. Share link
 
-Proposed format, open for Luciela's critique:
-
 ```
-https://shawnmora.github.io/color-vision/#see?v=1&t=deutan&s=100
+https://shawnmora.github.io/color-vision/#/see?v=1&t=deutan&s=100
 ```
 
-- The settings go in the URL fragment (after `#`), which browsers never send to the server, so even the host never sees them.
-- `v`: format version (1). `t`: `protan` | `deutan` | `tritan`. `s`: 0–100, rounded to steps of 10.
-- No language, no names, no other data. The recipient sees their own language.
-- Missing or invalid values fall back to the defaults (deutan, 100) without an error message.
-- Share uses the Web Share API when the browser has it, and otherwise copies the link and shows "Link copied."
+The settings go in the URL fragment (after `#`), which browsers never send to the server, so even the host never sees them. A link carries only `v`, `t` and `s`: no names, no language, nothing else.
 
-## 5. Languages and content
+### Fields
 
-- Interface text: `src/i18n/es.json`, `ca.json`, `en.json` with identical keys. No text hard-coded in the code.
+| Field | Values | Missing or invalid |
+| --- | --- | --- |
+| `v` | Format version. Phase 1 writes `1`. | Missing: treat as `1`. Not a whole number, or higher than this app knows: ignore `t` and `s`, open See with the defaults, and show "This link was made by a newer version. Showing the default view." |
+| `t` | `protan`, `deutan`, `tritan` (lowercase) | Use the default (`deutan`) |
+| `s` | 0–100 | Not a number: use the default (100). Out of range: clamp to 0–100. Otherwise round to the nearest 10. |
+
+Unknown fields are ignored. If a field appears twice, the first one counts.
+
+### Which settings win
+
+1. **A valid share link wins.** Opening a link shows exactly the view in the link, whatever this device last used.
+2. **A link doesn't overwrite this device's saved settings.** They're saved again only when the person changes a control on See.
+3. **No link:** use this device's saved settings, or the defaults if there are none or storage is blocked.
+4. After a link is applied, remove the query from the address bar (`history.replaceState` to `#/see`), so reloading doesn't reapply it over later changes.
+
+### Wording
+
+- Button: **Share this view**
+- Shared text, with the link after it: "See how colors can look with [type] color vision. This is an approximation." `[type]` comes from the translation files (e.g. "deutan").
+- No medical words in shared text: no "diagnosis", "test", "severity" or "my son".
+- Web Share API when the browser has it. Otherwise copy the link and show "Link copied".
+
+## 5. Languages
+
+- **From the scaffold (PR 1):** `src/i18n/es.json`, `ca.json` and `en.json` exist with identical keys, and T4 runs in CI. Every string added in any later PR goes into all three files in that same PR. No text is hard-coded in the code.
+- Placeholder translations are allowed while building. List their keys in `src/i18n/TODO.md`, and empty the list before the gate.
 - First visit: pick from the browser language (`es`, `ca`, `en`), otherwise Spanish. The switch on Home remembers the choice.
 - Learn pages: one Markdown file per page per language in `content/<lang>/`, kept separate from the code.
 - Rafaela drafts the content structure. Shawn writes or approves the voice. Catalan is checked by a native speaker before launch.
 
-## 6. Non-functional requirements
+## 6. Pinned dependencies
+
+- **JavaScript:** exact versions in `package.json` (no `^` or `~`), `package-lock.json` committed, and CI installs with `npm ci`. Node version pinned in `.nvmrc` and `engines`.
+- **GitHub Actions:** pin each action to a full commit SHA, with the version in a comment.
+- **Python generator:** exact versions in [`tools/requirements.txt`](../tools/requirements.txt). Regenerating with other versions must still pass every check; if it doesn't, the generator refuses to write.
+- Updates come as their own small pull request, never mixed into feature work.
+
+## 7. Non-functional requirements
 
 | ID | Requirement | How to check |
 | --- | --- | --- |
@@ -109,45 +160,50 @@ https://shawnmora.github.io/color-vision/#see?v=1&t=deutan&s=100
 | N5 | Portrait first; landscape still usable | Manual check |
 | N6 | Browser storage wrapped in try/catch, so the app runs even when storage is blocked | Private-mode test |
 
-## 7. Project layout
+## 8. Project layout
 
 ```
 index.html
 src/main.ts            app start and router
 src/screens/           home, see, learn, about, testcard
 src/color/             srgb.ts, cvd.ts (CPU reference)
+src/camera/            lifecycle (section 1)
+src/share/             link parse and format (section 4)
 src/gl/                renderer.ts, shaders
 src/i18n/              i18n.ts, es.json, ca.json, en.json
 content/<lang>/        what-is.md, families.md, teachers.md
 data/cvd-constants.json
 test/                  unit tests, fixtures/
-tools/                 generate_cvd_data.py
+tools/                 generate_cvd_data.py, requirements.txt
 ```
 
-## 8. Work plan: one small pull request at a time
+## 9. Work plan: one small pull request at a time
 
 Each pull request says what changed and how to test it, and includes a screenshot when the screen changes. Rafaela reviews; Shawn merges.
 
 | PR | Contents | Done when |
 | --- | --- | --- |
-| 1 | Scaffold: Vite, TypeScript, ESLint, Vitest. GitHub Actions for lint, test and build, plus deploy to GitHub Pages from `main` | A placeholder page is live at the Pages URL and the checks pass |
+| 1 | Scaffold: Vite, TypeScript, ESLint, Vitest, pinned dependencies, the three translation files and the T4 parity test. GitHub Actions for lint, test and build, plus deploy to GitHub Pages from `main` | A placeholder page is live in all three languages and the checks pass |
 | 2 | Color core: `src/color/`, loads the constants | T1 passes |
-| 3 | WebGL renderer and the `#test` card | T2 passes on Shawn's phone |
-| 4 | Camera and See screen: modes, type, severity, label, lifecycle, error states | Works on Shawn's Android phone; N1 met |
+| 3 | WebGL renderer and the `#/test` card | T2 passes on Shawn's phone |
+| 4 | Camera and See screen: modes, type, strength, status label, the full lifecycle table, error states | Works on Shawn's Android phone; N1 met |
 | 5 | Freeze and photo upload (respect the photo's orientation) | Both work on Android |
-| 6 | Share link and remembered settings | T3 passes; a link opens the same view on another phone |
-| 7 | Translations, Home, Learn, About | T4 passes; all three languages readable |
+| 6 | Share link and saved settings | T3 passes; a link opens the same view on another phone |
+| 7 | Home, Learn and About content | All three languages readable; the placeholder list is empty |
 
-## 9. Manual checklist before the gate
+## 10. Manual checklist before the gate
 
-- [ ] Android Chrome: camera, all three types, slider, all three compare modes
-- [ ] Lock the phone, unlock it: the camera comes back
-- [ ] Deny camera permission: the photo path works
+- [ ] Android Chrome: camera, all three types, strength slider, all three compare modes
+- [ ] Lock the phone, unlock it: the camera comes back once by itself
+- [ ] Switch to another app and back: same
+- [ ] Deny camera permission: the photo path works, with no repeated prompts
+- [ ] Open the camera in another app first: the "camera busy" message and Try again work
 - [ ] A photo taken in portrait shows the right way up
-- [ ] A shared link opens the same view on a second phone
+- [ ] A shared link opens the same view on a second phone, and the second phone's saved settings are unchanged
+- [ ] A link with `v=2` shows the default view and the newer-version message
 - [ ] iPhone Safari in a tab and as a home-screen app (borrow one if needed)
 - [ ] Network tab shows only the app's own files
 
-## 10. Gate
+## 11. Gate
 
 Phase 1 is done when T1–T4 pass, the checklist is complete, and a family member or teacher who used it names one useful change they will make.

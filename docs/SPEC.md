@@ -1,6 +1,6 @@
 # Spec (public version)
 
-Version 0.2 · 2026-12-02. The private project brief holds personal context; this file holds only what the code needs.
+Version 0.3 · 2026-12-02. The private project brief holds personal context; this file holds only what the code needs.
 
 ## Goal
 
@@ -10,7 +10,7 @@ Someone who uses the app changes one concrete thing for a person with CVD: a mar
 
 | Module | What it does | Phase |
 | --- | --- | --- |
-| See | Live camera simulation of protan, deutan and tritan, with a severity slider (mild to full) | 1 |
+| See | Live camera simulation of protan, deutan and tritan, with a simulation-strength slider (weaker to full) | 1 |
 | Learn | Short guides for people with CVD, families and teachers | 1 (short), 4 (full) |
 | Help | Tap to name a color, find a color on screen, experimental enhancement | 2 |
 | Screening | Separate research track. Not in the build until checked against established clinical tests and reviewed for regulation. | 3 (research) |
@@ -20,11 +20,11 @@ Someone who uses the app changes one concrete thing for a person with CVD: a mar
 Full detail in [PHASE1.md](PHASE1.md).
 
 **In:**
-- Simulation of protan, deutan and tritan with a severity slider
+- Simulation of protan, deutan and tritan with a simulation-strength slider
 - Live camera, plus photo upload as a fallback
 - Compare view: original and simulated, side by side or by swipe
 - Freeze frame
-- "Share this view" link that carries only type and severity, no personal data
+- "Share this view" link that carries only type and strength, no personal data
 - Interface and short guidance in Spanish, Catalan and English
 
 **Out (later):**
@@ -37,7 +37,7 @@ Full detail in [PHASE1.md](PHASE1.md).
 
 ## Color science
 
-- **Simulation:** Machado, Oliveira & Fernandes (2009) for protan and deutan, interpolating the published matrices across severity 0–1. Brettel, Viénot & Mollon (1997) for tritan.
+- **Simulation:** Machado, Oliveira & Fernandes (2009) for protan and deutan, interpolating the published matrices across strength 0–1. Brettel, Viénot & Mollon (1997) for tritan.
 - **Pipeline:** decode sRGB to linear light, apply the simulation matrix, encode back to sRGB.
 - **Naming and finding colors (Phase 2):** in a perceptual space (OKLCH). Allow uncertain names such as "blue or purple". Finding uses hue plus lightness and chroma thresholds.
 - **Labeling:** every simulated view is labeled an approximation.
@@ -48,7 +48,7 @@ Full detail in [PHASE1.md](PHASE1.md).
 Three settings, kept separate and stored only on the device:
 
 1. What was clinically reported (optional, user-entered)
-2. What the simulator shows (type, severity)
+2. What the simulator shows (type, strength). Strength is a model setting, not a measurement of anyone's vision.
 3. What Help uses (Phase 2)
 
 Only setting 2 goes into a share link.

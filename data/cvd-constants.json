@@ -4,7 +4,7 @@
     "tritan": "Brettel, Vienot & Mollon 1997, parameters computed by DaltonLens Simulator_Brettel1997",
     "space": "All matrices act on linear-light sRGB (decode sRGB first, encode after, clamp to [0,1])"
   },
-  "severities": [
+  "strengths": [
     0.0,
     0.1,
     0.2,
