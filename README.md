@@ -8,7 +8,7 @@ A free web app that shows how people with color vision deficiency (CVD, daltonis
 
 ## Status
 
-Planning. Phase 1 (simulator + short guidance) is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
+The first implementation provides a landing page in Spanish, Catalan and English. The simulator and guides are still being built. Phase 1 is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Principles
 
@@ -25,3 +25,26 @@ Planning. Phase 1 (simulator + short guidance) is specified in [docs/PHASE1.md](
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Development
+
+Use Node `24.22.2` (see `.nvmrc`). From the repository directory:
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite, including `/color-vision/`. Run `npm run check` for ESLint, translation/language tests and the production build. `npm run preview` serves the production build locally.
+
+## Review and publishing
+
+Every change goes through a pull request. Checks run on branches and pull requests. Only a merge to `main` (or a manual run targeting `main`) can deploy to GitHub Pages, and deployment runs the same checks first.
+
+One-time owner setup: in **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. After this pull request is merged and deployment passes, the page will be at https://shawnmora.github.io/color-vision/.
+
+This scaffold does not request the camera or implement the simulator. The See and Learn cards are clearly marked as coming soon. The first-visit language follows the browser's supported language preferences, falling back to Spanish; an explicit choice is remembered when browser storage is available.
+
+## Translation review
+
+All interface copy is in `src/i18n/{es,ca,en}.json`. T4 checks exact key parity and nonempty strings. Follow `src/i18n/TODO.md`; Catalan still needs a native-speaker review before the Phase 1 gate.

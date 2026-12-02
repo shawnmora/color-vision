@@ -24,7 +24,7 @@ Full detail in [PHASE1.md](PHASE1.md).
 - Live camera, plus photo upload as a fallback
 - Compare view: original and simulated, side by side or by swipe
 - Freeze frame
-- "Share this view" link that carries only type and strength, no personal data
+- "Share simulation settings" link that carries only type and strength, no personal data or images
 - Interface and short guidance in Spanish, Catalan and English
 
 **Out (later):**

@@ -20,14 +20,14 @@ Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catal
 
 - **Status label:** always visible at the top, e.g. "Approximation · Deutan · strength 100%". The word "Approximation" never disappears.
 - **Type selector:** three buttons with words, never color alone: Protan, Deutan, Tritan. Each has a short plain-language subtitle in the translation files, e.g. "reds look darker", "red and green mix up", "blue and yellow mix up".
-- **Strength slider:** "Simulation strength", 0–100 in steps of 10, with the number shown. End labels: "Weaker" and "Full". At 100 the subtitle under the slider reads "Full simulation (dichromacy)", and between 10 and 90 it reads "Partial simulation (anomalous trichromacy)". 0 shows the original image and the subtitle "No simulation".
+- **Strength slider:** "Simulation strength", 0–100 in steps of 10, with the number shown. End labels: "Original" and "Full". At 100 the subtitle under the slider reads "Full simulation", and between 10 and 90 it reads "Partial simulation". 0 shows the original image and the subtitle "No simulation".
 - **Compare modes:**
   - **Split:** a draggable vertical divider, original on the left, simulated on the right. Both sides labeled in words.
   - **Full:** simulated only.
   - **Hold to see original:** press and hold anywhere on the image to show the original while the finger is down.
 - **Freeze:** stops on the current frame. Pressing again resumes.
 - **Photo:** opens the gallery and simulates a chosen image instead of the camera.
-- **Share:** shares a link to this view (section 4).
+- **Share:** shares simulation settings (section 4), never the photo or camera image.
 - **Defaults:** Deutan, strength 100, Split.
 
 ### Camera lifecycle
@@ -122,14 +122,14 @@ Unknown fields are ignored. If a field appears twice, the first one counts.
 
 ### Which settings win
 
-1. **A valid share link wins.** Opening a link shows exactly the view in the link, whatever this device last used.
+1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position.
 2. **A link doesn't overwrite this device's saved settings.** They're saved again only when the person changes a control on See.
 3. **No link:** use this device's saved settings, or the defaults if there are none or storage is blocked.
 4. After a link is applied, remove the query from the address bar (`history.replaceState` to `#/see`), so reloading doesn't reapply it over later changes.
 
 ### Wording
 
-- Button: **Share this view**
+- Button: **Share simulation settings**
 - Shared text, with the link after it: "See how colors can look with [type] color vision. This is an approximation." `[type]` comes from the translation files (e.g. "deutan").
 - No medical words in shared text: no "diagnosis", "test", "severity" or "my son".
 - Web Share API when the browser has it. Otherwise copy the link and show "Link copied".
@@ -188,7 +188,7 @@ Each pull request says what changed and how to test it, and includes a screensho
 | 3 | WebGL renderer and the `#/test` card | T2 passes on Shawn's phone |
 | 4 | Camera and See screen: modes, type, strength, status label, the full lifecycle table, error states | Works on Shawn's Android phone; N1 met |
 | 5 | Freeze and photo upload (respect the photo's orientation) | Both work on Android |
-| 6 | Share link and saved settings | T3 passes; a link opens the same view on another phone |
+| 6 | Share link and saved settings | T3 passes; a link opens the same simulation settings on another phone |
 | 7 | Home, Learn and About content | All three languages readable; the placeholder list is empty |
 
 ## 10. Manual checklist before the gate
@@ -199,7 +199,7 @@ Each pull request says what changed and how to test it, and includes a screensho
 - [ ] Deny camera permission: the photo path works, with no repeated prompts
 - [ ] Open the camera in another app first: the "camera busy" message and Try again work
 - [ ] A photo taken in portrait shows the right way up
-- [ ] A shared link opens the same view on a second phone, and the second phone's saved settings are unchanged
+- [ ] A shared link opens the same simulation settings on a second phone, and the second phone's saved settings are unchanged
 - [ ] A link with `v=2` shows the default view and the newer-version message
 - [ ] iPhone Safari in a tab and as a home-screen app (borrow one if needed)
 - [ ] Network tab shows only the app's own files
