@@ -96,6 +96,7 @@
   "cameraContextLost": "The live view is recovering. Waiting for the graphics system.",
   "cameraDetails": "Camera details",
   "cameraFps": "Camera frames processed/s",
+  "cameraFpsUnavailable": "Unavailable in this browser",
   "cameraResolution": "Camera resolution",
   "cameraOutput": "Rendered resolution",
   "cameraFpsNote": "Counts distinct video frames processed by the simulation. The phone performance target is at least 24/s at 1280 × 720 (or 720 × 1280).",

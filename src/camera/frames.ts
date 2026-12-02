@@ -26,7 +26,7 @@ interface AnimationClock {
 
 /** rVFC follows decoded video, with a deduplicated playback-clock fallback. */
 export function watchVideoFrames(
-  video: FrameSource, onFrame: () => void,
+  video: FrameSource, onFrame: (countable: boolean) => void,
   clock: AnimationClock = { request: requestAnimationFrame, cancel: cancelAnimationFrame },
 ): () => void {
   let stopped = false;
@@ -37,20 +37,20 @@ export function watchVideoFrames(
     if (stopped) return;
     if (native) id = video.requestVideoFrameCallback!((_now, metadata) => {
       if (stopped) return;
-      accept(metadata.presentedFrames);
+      accept(metadata.presentedFrames, true);
       schedule();
     });
     else id = clock.request(() => {
       if (stopped) return;
       const count = video.getVideoPlaybackQuality?.().totalVideoFrames;
-      accept(count && count > 0 ? count : video.currentTime);
+      accept(count && count > 0 ? count : video.currentTime, !!count && count > 0);
       schedule();
     });
   }
-  function accept(value: number): void {
+  function accept(value: number, countable: boolean): void {
     if (video.readyState < 2 || value === previous) return;
     previous = value;
-    onFrame();
+    onFrame(countable);
   }
   schedule();
   return () => {

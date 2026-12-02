@@ -96,6 +96,7 @@
   "cameraContextLost": "Recuperando la vista en directo. Esperando al sistema gráfico.",
   "cameraDetails": "Detalles de la cámara",
   "cameraFps": "Fotogramas de cámara procesados/s",
+  "cameraFpsUnavailable": "No disponible en este navegador",
   "cameraResolution": "Resolución de cámara",
   "cameraOutput": "Resolución de salida",
   "cameraFpsNote": "Cuenta los fotogramas distintos del vídeo procesados por la simulación. El objetivo en el móvil es al menos 24/s a 1280 × 720 (o 720 × 1280).",

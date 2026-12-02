@@ -12,6 +12,7 @@ describe('source frame scheduling', () => {
     const frame = (presentedFrames: number) => callback(0, { presentedFrames } as VideoFrameCallbackMetadata);
     frame(1); frame(1); frame(3);
     expect(draw).toHaveBeenCalledTimes(2);
+    expect(draw).toHaveBeenNthCalledWith(1, true);
     stop(); frame(4); expect(draw).toHaveBeenCalledTimes(2);
     expect(cancel).toHaveBeenCalledWith(7);
   });
@@ -25,6 +26,7 @@ describe('source frame scheduling', () => {
     });
     callback(0); callback(16); callback(32); frames = 2; callback(48);
     expect(draw).toHaveBeenCalledTimes(2); stop(); expect(cancel).toHaveBeenCalledWith(8);
+    expect(draw).toHaveBeenNthCalledWith(1, true);
     callback(64); expect(draw).toHaveBeenCalledTimes(2);
   });
   it('falls back to media time and ignores unavailable video', () => {
@@ -34,6 +36,7 @@ describe('source frame scheduling', () => {
     callback(0); expect(draw).not.toHaveBeenCalled(); video.readyState = 2;
     callback(1); callback(2); video.currentTime = 0.1; callback(3);
     expect(draw).toHaveBeenCalledTimes(2); stop();
+    expect(draw).toHaveBeenNthCalledWith(1, false);
   });
   it('reports the processed rate and drops to zero when frames stop arriving', () => {
     const meter = new FrameRateMeter(100);

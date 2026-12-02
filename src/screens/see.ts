@@ -183,7 +183,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   function beginFrames(): void {
     endFrames();
     const meter = new FrameRateMeter(performance.now());
-    stopFrames = watchVideoFrames(video, () => {
+    let measurable = false;
+    stopFrames = watchVideoFrames(video, (countable) => {
       if (disposed || document.hidden || !renderer || contextLost) return;
       try {
         const scale = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
@@ -197,14 +198,15 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         const first = !hasFrame;
         hasFrame = true;
         if (!redraw()) return;
-        meter.frame();
+        if (countable) { meter.frame(); measurable = true; }
         if (first) update();
         get('camera-resolution').textContent = video.videoWidth + ' × ' + video.videoHeight;
         get('camera-output').textContent = width + ' × ' + height;
       } catch { failedGraphics(); }
     });
     fpsTimer = setInterval(() => {
-      get('camera-fps').textContent = meter.sample(performance.now()).toFixed(1);
+      const rate = meter.sample(performance.now());
+      get('camera-fps').textContent = measurable ? rate.toFixed(1) : dictionaries[language].cameraFpsUnavailable;
     }, 1000);
   }
 

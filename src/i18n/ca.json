@@ -96,6 +96,7 @@
   "cameraContextLost": "Recuperant la vista en directe. Esperant el sistema gràfic.",
   "cameraDetails": "Detalls de la càmera",
   "cameraFps": "Fotogrames de càmera processats/s",
+  "cameraFpsUnavailable": "No disponible en aquest navegador",
   "cameraResolution": "Resolució de càmera",
   "cameraOutput": "Resolució de sortida",
   "cameraFpsNote": "Compta els fotogrames diferents del vídeo processats per la simulació. L'objectiu al mòbil és almenys 24/s a 1280 × 720 (o 720 × 1280).",
