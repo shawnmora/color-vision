@@ -11,7 +11,8 @@ After Rafaela's code review and Shawn's merge, open the deployed site in Chrome 
 - [ ] Rear camera opens. Approximation label remains visible. Default Deutan / 100% / Split.
 - [ ] All three types and strengths 0, 50 and 100 work. Strength 0 shows the original.
 - [ ] Split divider follows a finger. Original is left; simulation is right. Try portrait and landscape.
-- [ ] Full fills the image with simulation. Hold shows original only while pressed, including when a gesture is cancelled.
+- [ ] Full shows simulation. Original stays unprocessed after tapping it and says \"Original · no simulation\" without type/strength. Split/Full restore the chosen settings and divider.
+- [ ] Portrait preview fills the available width without stretching. Labels remain inside. Scroll controls to change settings while the camera remains visible. Long-press controls: no text selection or touch callout.
 - [ ] Stop camera releases the camera indicator; Start camera resumes it.
 - [ ] Leaving See stops the camera. Re-entering works repeatedly.
 - [ ] Lock/unlock and switching apps release the camera while hidden, then resume once on return.

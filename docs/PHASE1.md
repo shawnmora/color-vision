@@ -1,6 +1,6 @@
 # Phase 1 spec: See + Learn
 
-Version 1.1 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
+Version 1.2 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
 
 Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catalan and English. It is done when the gate at the end passes. Anything not listed here is out of scope (see [SPEC.md](SPEC.md)).
 
@@ -18,13 +18,15 @@ Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catal
 
 ### See screen
 
-- **Status label:** always visible at the top, e.g. "Approximation · Deutan · strength 100%". The word "Approximation" never disappears.
+- **Status label:** always visible at the top. Split and Full show e.g. "Approximation · Deutan · strength 100%". Original shows exactly "Original · no simulation", translated in each language, without type or strength.
 - **Type selector:** three buttons with words, never color alone: Protan, Deutan, Tritan. Each has a short plain-language subtitle in the translation files, e.g. "reds look darker", "red and green mix up", "blue and yellow mix up".
 - **Strength slider:** "Simulation strength", 0–100 in steps of 10, with the number shown. End labels: "Original" and "Full". At 100 the subtitle under the slider reads "Full simulation", and between 10 and 90 it reads "Partial simulation". 0 shows the original image and the subtitle "No simulation".
 - **Compare modes:**
   - **Split:** a draggable vertical divider, original on the left, simulated on the right. Both sides labeled in words.
   - **Full:** simulated only.
-  - **Hold to see original:** press and hold anywhere on the image to show the original while the finger is down.
+  - **Original:** show the live camera without simulation until Split or Full is tapped. Preserve the selected type, strength and divider position for returning to those modes. No hold gesture or hold hint.
+- **Decision:** Hold replaced by an Original option (Shawn).
+- **Layout:** the live preview stays visible while controls scroll in their own panel. Portrait video fills the available width without stretching; tall frames may be cropped vertically at the centre. Split labels remain inside the preview. Landscape places controls beside the preview when space permits. Controls disable text selection and touch callouts.
 - **Freeze:** stops on the current frame. Pressing again resumes.
 - **Photo:** opens the gallery and simulates a chosen image instead of the camera.
 - **Share:** shares simulation settings (section 4), never the photo or camera image.
@@ -193,7 +195,8 @@ Each pull request says what changed and how to test it, and includes a screensho
 
 ## 10. Manual checklist before the gate
 
-- [ ] Android Chrome: camera, all three types, strength slider, all three compare modes
+- [ ] Android Chrome: camera, all three types, strength slider, Split / Full / Original; Original status says "Original · no simulation", and returning to Split/Full restores the chosen settings
+- [ ] Portrait preview fills the width; split labels stay inside; the picture stays visible while scrolling and changing controls; long-pressing controls does not select text
 - [ ] Lock the phone, unlock it: the camera comes back once by itself
 - [ ] Switch to another app and back: same
 - [ ] Deny camera permission: the photo path works, with no repeated prompts

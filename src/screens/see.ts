@@ -4,7 +4,7 @@ import { CVD_TYPES, type CvdType } from '../color/cvd.ts';
 import { ColorRenderer } from '../gl/renderer.ts';
 import { dictionaries, type Language, type TranslationKey } from '../i18n/i18n.ts';
 
-type Mode = 'split' | 'full' | 'hold';
+type Mode = 'split' | 'full' | 'original';
 const errorKeys: Record<CameraError, TranslationKey> = {
   denied: 'cameraDenied', missing: 'cameraMissing', busy: 'cameraBusy', security: 'cameraSecurity',
   unsupported: 'cameraUnsupported', playback: 'cameraPlayback', other: 'cameraOther',
@@ -43,10 +43,9 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
           <div class="segmented">
             <button type="button" data-mode="split" data-i18n="seeSplit" aria-pressed="true"></button>
             <button type="button" data-mode="full" data-i18n="seeFull" aria-pressed="false"></button>
-            <button type="button" data-mode="hold" data-i18n="seeHold" aria-pressed="false"></button>
+            <button type="button" data-mode="original" data-i18n="seeOriginal" aria-pressed="false"></button>
           </div>
         </fieldset>
-        <p id="hold-hint" class="control-hint" data-i18n="seeHoldHint" hidden></p>
         <fieldset class="type-controls"><legend data-i18n="testType"></legend>
           <div class="segmented">
             <button type="button" data-type="protan" aria-pressed="false"><strong data-i18n="testProtan"></strong><span data-i18n="seeProtanHint"></span></button>
@@ -85,7 +84,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let strength = 1;
   let mode: Mode = 'split';
   let split = 0.5;
-  let holding = false;
   let disposed = false;
   let hasFrame = false;
   let contextLost = false;
@@ -95,24 +93,17 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let stopFrames: (() => void) | undefined;
   let fpsTimer: ReturnType<typeof setInterval> | undefined;
 
-  function fitImage(): void {
-    if (!video.videoWidth || !video.videoHeight) return;
-    const scale = Math.min(stage.clientWidth / video.videoWidth, stage.clientHeight / video.videoHeight);
-    image.style.width = video.videoWidth * scale + 'px';
-    image.style.height = video.videoHeight * scale + 'px';
-  }
-
   function redraw(): boolean {
     if (!hasFrame || !renderer || contextLost) return false;
     try {
-      renderer.render({ type, strength: holding ? 0 : strength, split: mode === 'split' ? split : 0 });
+      renderer.render({ type, strength: mode === 'original' ? 0 : strength, split: mode === 'split' ? split : 0 });
       return true;
     } catch { failedGraphics(); return false; }
   }
 
   function update(): void {
     const d = dictionaries[language];
-    get('see-status').textContent = d.seeApproximation + ' · ' +
+    get('see-status').textContent = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
       d[type === 'protan' ? 'testProtan' : type === 'deutan' ? 'testDeutan' : 'testTritan'] +
       ' · ' + d.seeStrengthShort + ' ' + Math.round(strength * 100) + '%';
     const liveIntent = state.kind === 'starting' || state.kind === 'live' || state.kind === 'paused';
@@ -136,7 +127,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     get('camera-retry').hidden = !error && !graphicsError;
     get('strength-note').textContent = d[strength === 0 ? 'seeNoSimulation' : strength === 1 ? 'seeFullSimulation' : 'seePartialSimulation'];
     get('see-strength-value').textContent = Math.round(strength * 100) + '%';
-    canvas.setAttribute('aria-label', d.seeView);
+    canvas.setAttribute('aria-label', mode === 'original' ? d.seeOriginalStatus : d.seeView);
     divider.setAttribute('aria-label', d.seeDivider);
     divider.setAttribute('aria-valuenow', String(Math.round(split * 100)));
     divider.style.left = (split * 100) + '%';
@@ -144,18 +135,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     divider.style.setProperty('--handle-shift', (handleCenter - image.clientWidth * split) + 'px');
     divider.hidden = mode !== 'split';
     get('split-labels').hidden = mode !== 'split';
-    get('hold-hint').hidden = mode !== 'hold';
-    if (mode === 'hold') {
-      image.setAttribute('role', 'button');
-      image.setAttribute('aria-label', d.seeHoldHint);
-      image.setAttribute('aria-pressed', String(holding));
-      image.tabIndex = 0;
-    } else {
-      image.removeAttribute('role');
-      image.removeAttribute('aria-label');
-      image.removeAttribute('aria-pressed');
-      image.removeAttribute('tabindex');
-    }
     for (const button of root.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
       button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
@@ -171,7 +150,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     fpsTimer = undefined;
     get('camera-fps').textContent = '—';
     hasFrame = false;
-    holding = false;
   }
 
   function failedGraphics(): void {
@@ -192,7 +170,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         const height = Math.max(1, Math.round(video.videoHeight * scale));
         if (canvas.width !== width || canvas.height !== height) {
           renderer.resize(width, height);
-          fitImage();
         }
         renderer.uploadSource(video);
         const first = !hasFrame;
@@ -260,7 +237,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
     button.addEventListener('click', () => {
       mode = button.dataset.mode as Mode;
-      holding = false;
       update(); redraw();
     }, { signal });
   }
@@ -296,35 +272,13 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     update(); redraw();
   }, { signal });
 
-  function releaseHold(): void { holding = false; update(); redraw(); }
-  image.addEventListener('pointerdown', (event) => {
-    if (mode !== 'hold' || !event.isPrimary || event.button !== 0) return;
-    event.preventDefault();
-    image.focus();
-    image.setPointerCapture(event.pointerId);
-    holding = true; update(); redraw();
-  }, { signal });
-  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'] as const) {
-    image.addEventListener(name, releaseHold, { signal });
-  }
-  image.addEventListener('keydown', (event) => {
-    if (mode !== 'hold' || ![' ', 'Enter'].includes(event.key)) return;
-    event.preventDefault(); holding = true; update(); redraw();
-  }, { signal });
-  image.addEventListener('keyup', (event) => {
-    if (mode === 'hold' && [' ', 'Enter'].includes(event.key)) { event.preventDefault(); releaseHold(); }
-  }, { signal });
-
-  const observer = new ResizeObserver(() => { fitImage(); update(); });
+  const observer = new ResizeObserver(update);
   observer.observe(stage);
-  observer.observe(image);
-  video.addEventListener('resize', fitImage, { signal });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) controller.hide(); else controller.show();
   }, { signal });
   window.addEventListener('pagehide', () => controller.hide(), { signal });
   window.addEventListener('pageshow', () => controller.show(), { signal });
-  window.addEventListener('blur', releaseHold, { signal });
   update();
   if (initializeRenderer()) void controller.start();
 
