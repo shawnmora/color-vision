@@ -1,6 +1,6 @@
 # Phase 1 spec: See + Learn
 
-Version 1.2 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
+Version 1.3 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
 
 Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catalan and English. It is done when the gate at the end passes. Anything not listed here is out of scope (see [SPEC.md](SPEC.md)).
 
@@ -26,7 +26,8 @@ Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catal
   - **Full:** simulated only.
   - **Original:** show the live camera without simulation until Split or Full is tapped. Preserve the selected type, strength and divider position for returning to those modes. No hold gesture or hold hint.
 - **Decision:** Hold replaced by an Original option (Shawn).
-- **Layout:** the live preview stays visible while controls scroll in their own panel. Portrait video fills the available width without stretching; tall frames may be cropped vertically at the centre. Split labels remain inside the preview. Landscape places controls beside the preview when space permits. Controls disable text selection and touch callouts.
+- **Layout:** the live preview stays visible while controls scroll in their own panel. Portrait video fills the available width without stretching; tall frames may be cropped vertically at the centre. Landscape contains the whole frame without cropping, with the divider and labels aligned to the actual image inside any letterboxing. The landscape toolbar is one slim row; the control panel takes about 34% (minimum 260 px) beside the preview where space permits, with type subtitles hidden to keep the buttons short. Controls disable text selection and touch callouts.
+- **Full screen:** See offers a Full screen / Exit full screen button only when the Fullscreen API is supported and enabled. Enter only on a button press. Native Back/Escape exits update the button and restore the normal layout without changing simulation settings or adding history entries. Leaving See exits any full screen it owns. Failed requests show a retryable message while the camera remains usable.
 - **Freeze:** stops on the current frame. Pressing again resumes.
 - **Photo:** opens the gallery and simulates a chosen image instead of the camera.
 - **Share:** shares simulation settings (section 4), never the photo or camera image.
@@ -197,6 +198,8 @@ Each pull request says what changed and how to test it, and includes a screensho
 
 - [ ] Android Chrome: camera, all three types, strength slider, Split / Full / Original; Original status says "Original · no simulation", and returning to Split/Full restores the chosen settings
 - [ ] Portrait preview fills the width; split labels stay inside; the picture stays visible while scrolling and changing controls; long-pressing controls does not select text
+- [ ] Landscape shows the whole frame without cropping; toolbar is one slim row; controls take about 34% (minimum 260 px) with short type buttons
+- [ ] Full screen enters and exits by button and native Back; settings and camera remain usable after exit; unsupported browsers hide the button
 - [ ] Lock the phone, unlock it: the camera comes back once by itself
 - [ ] Switch to another app and back: same
 - [ ] Deny camera permission: the photo path works, with no repeated prompts
