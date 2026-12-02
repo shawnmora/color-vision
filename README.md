@@ -8,7 +8,7 @@ A free web app that shows how people with color vision deficiency (CVD, daltonis
 
 ## Status
 
-The first implementation provides a landing page in Spanish, Catalan and English. The simulator and guides are still being built. Phase 1 is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
+The app provides a landing page, live camera simulator and developer renderer check in Spanish, Catalan and English. Freeze, photos, sharing and guides remain in later steps. Phase 1 is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Principles
 
@@ -43,7 +43,7 @@ Every change goes through a pull request. Checks run on branches and pull reques
 
 One-time owner setup: in **Settings → Pages → Build and deployment → Source**, select **GitHub Actions**. After this pull request is merged and deployment passes, the page will be at https://shawnmora.github.io/color-vision/.
 
-This scaffold does not request the camera or implement the simulator. The See and Learn cards are clearly marked as coming soon. The first-visit language follows the browser's supported language preferences, falling back to Spanish; an explicit choice is remembered when browser storage is available.
+Choose **Open camera** to enter See; camera permission is requested only there. Learn remains marked as coming soon. The first-visit language follows the browser's supported language preferences, falling back to Spanish; an explicit choice is remembered when browser storage is available.
 
 ## Translation review
 
@@ -55,4 +55,16 @@ Open `/color-vision/#/test` to compare the CPU reference and WebGL output on the
 
 The preview shows the same 16 colors through CPU and GPU paths. Its frame counter counts actual draws at 1280×720, pauses while hidden, and does not claim camera performance. The page labels unavailable WebGL, precision fallback and context loss; a restored context rebuilds resources and repeats the checks.
 
-A desktop pass does not close T2: Shawn still needs to open the deployed page in Android Chrome on the family's phones and record the result. The image-level CPU optimizations in Rafaela's PR #4 review remain for the later photo feature; the per-pixel CPU API remains the reference.
+Shawn reported T2 passing on both family Android phones in Chrome: 384/384, maximum difference 1, highp. See [device checks](docs/DEVICE-TESTS.md). The image-level CPU optimizations in Rafaela's PR #4 review remain for the later photo feature; the per-pixel CPU API remains the reference.
+
+The card also compares a paused synthetic video frame uploaded through `HTMLVideoElement` against the same decoded frame uploaded as RGBA bytes, for all three types at strengths 0, 0.53 and 1. This uses canvas capture, never camera permission. Unsupported capture/playback is explicitly **unverified**, not a pass. Browser color conversion is disabled on WebGL uploads. The numerical 384-case result remains separately visible.
+
+## Camera and See (work-plan step 4)
+
+Open `/color-vision/#/see` over HTTPS (or localhost during development). Defaults are Deutan, strength 100%, Split. Type buttons, a strength slider and Split / Full / Hold for original work on the live video. Drag the divider or use its Left/Right/Home/End keys; in Hold mode, press the image or hold Space/Enter. The approximation label stays at the top. **Stop camera** releases the camera; **Start camera** requests it again.
+
+`src/camera/controller.ts` owns every stream, stops all tracks on route exit/backgrounding, handles late permission responses safely, resumes once on return, and allows one automatic restart after an unexpected track end. Permission denial never triggers automatic retries. Camera and graphics errors have explicit retry messages in all three languages. Freeze/photo recovery is intentionally completed in step 5; this intermediate version says photos are coming next, rather than offering an inactive Photo button.
+
+Video frames go directly to `texImage2D`: no CPU frame copies or retained camera images. On context restoration the next video frame repopulates the texture. Rendering preserves aspect ratio and caps the longest output edge at 1280 without upscaling smaller sources. Camera constraints are ideal, so inspect the actual resolution before claiming 720p performance.
+
+Expand **Camera details** on See for distinct camera frames processed per second, source resolution and output resolution. This uses `requestVideoFrameCallback` where available; the fallback deduplicates decoded frame counts. If neither source-frame API is available, media time drives drawing but FPS is explicitly unavailable: an advancing clock cannot prove distinct frames. Control redraws never inflate the counter. Unlike the synthetic renderer preview, measurable source-frame FPS is appropriate for N1. Phone acceptance is still required: see [the device checklist](docs/DEVICE-TESTS.md).

@@ -2,6 +2,7 @@ import { simulateRgb8, type CvdType } from '../color/cvd.ts';
 import { dictionaries, type Language, type TranslationKey } from '../i18n/i18n.ts';
 import { ColorRenderer, WebGlUnavailableError } from '../gl/renderer.ts';
 import { checkReference, samplePixels, samples } from '../gl/reference-check.ts';
+import { checkVideoUpload, type VideoCheck } from '../gl/video-check.ts';
 
 export interface TestCard {
   setLanguage(language: Language): void;
@@ -51,6 +52,7 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
       </div>
       <p class="check-note" data-i18n="testPreviewNote"></p>
       <p class="check-note" id="geometry-result"></p>
+      <p class="check-note" id="video-result" role="status"></p>
       <details class="check-details"><summary data-i18n="testDetails"></summary>
         <pre id="check-details">—</pre>
       </details>
@@ -82,6 +84,9 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
   let frame = 0;
   let frameCount = 0;
   let frameStart = 0;
+  let videoCheck: VideoCheck | undefined;
+  let videoChecked = false;
+  let videoAbort: AbortController | undefined;
 
   const configuration = () => ({
     type: typeSelect.value as CvdType,
@@ -93,6 +98,10 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
     element('geometry-result').textContent = geometryKey ? dictionaries[language][geometryKey] : '';
     cpuCanvas.setAttribute('aria-label', dictionaries[language].testCpu);
     gpuCanvas.setAttribute('aria-label', dictionaries[language].testGpu);
+    const d = dictionaries[language];
+    element('video-result').textContent = !videoChecked ? '' :
+      videoCheck ? d[videoCheck.passed ? 'testVideoPassed' : 'testVideoFailed']
+        .replace('{difference}', String(videoCheck.maxDifference)) : d.testVideoUnavailable;
   }
 
   function setStatus(key: TranslationKey, state: string): void {
@@ -163,6 +172,10 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
   async function runCheck(): Promise<void> {
     if (!renderer || disposed || busy) return;
     const active = ++generation;
+    videoAbort?.abort();
+    videoAbort = new AbortController();
+    videoChecked = false;
+    videoCheck = undefined;
     busy = true;
     controls(true);
     stopFrames();
@@ -177,7 +190,13 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
       element('check-cases').textContent = result.cases + ' / 384';
       element('check-max').textContent = String(result.maxDifference);
       geometryKey = result.orientation && result.split ? 'testGeometryPass' : 'testGeometryFail';
-      setStatus(result.passed ? 'testPassed' : 'testFailed', result.passed ? 'passed' : 'failed');
+      videoCheck = await checkVideoUpload(renderer, videoAbort.signal);
+      if (disposed || active !== generation) return;
+      videoChecked = true;
+      const passed = result.passed && videoCheck?.passed;
+      const failed = !result.passed || (videoCheck !== undefined && !videoCheck.passed);
+      setStatus(failed ? 'testFailed' : passed ? 'testPassed' : 'testPartial',
+        failed ? 'failed' : passed ? 'passed' : 'partial');
       busy = false;
       controls(false);
       preview();
@@ -190,6 +209,8 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
     renderer = new ColorRenderer(gpuCanvas, (state) => {
       if (disposed) return;
       if (state === 'lost') {
+        videoAbort?.abort();
+        videoChecked = false;
         generation++;
         busy = false;
         controls(true);
@@ -233,6 +254,7 @@ export function mountTestCard(root: HTMLElement, initialLanguage: Language): Tes
     dispose() {
       disposed = true;
       generation++;
+      videoAbort?.abort();
       stopFrames();
       events.abort();
       renderer?.dispose();

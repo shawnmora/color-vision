@@ -20,6 +20,8 @@ export class ColorRenderer {
   private applied = '';
   private disposed = false;
   private lost = false;
+  private hasSource = false;
+  private maximumTexture = 0;
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -41,6 +43,7 @@ export class ColorRenderer {
   private contextLost = (event: Event): void => {
     event.preventDefault();
     this.lost = true;
+    this.hasSource = false;
     this.resources = undefined;
     this.applied = '';
     this.onContextState?.('lost');
@@ -51,7 +54,10 @@ export class ColorRenderer {
     this.lost = false;
     try {
       this.initialize();
-      if (this.pixels) this.uploadTexture(this.pixels.data, this.pixels.width, this.pixels.height);
+      if (this.pixels) {
+        this.uploadTexture(this.pixels.data, this.pixels.width, this.pixels.height);
+        this.hasSource = true;
+      }
       this.onContextState?.('restored');
     } catch {
       this.onContextState?.('error');
@@ -125,6 +131,7 @@ export class ColorRenderer {
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       gl.disable(gl.DITHER);
       gl.disable(gl.BLEND);
       gl.disable(gl.DEPTH_TEST);
@@ -135,6 +142,7 @@ export class ColorRenderer {
       gl.uniform3fv(uniforms.u_plane2, tritanUniforms.plane2);
       gl.uniform3fv(uniforms.u_normal, tritanUniforms.normal);
       this.resources = { program, buffer, texture, uniforms };
+      this.maximumTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
       this.applied = '';
     } catch (error) {
       gl.deleteProgram(program);
@@ -164,7 +172,7 @@ export class ColorRenderer {
 
   uploadPixels(pixels: Uint8Array | Uint8ClampedArray, width: number, height: number): void {
     this.ready();
-    const maximum = this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE) as number;
+    const maximum = this.maximumTexture;
     if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1 ||
         width > maximum || height > maximum || pixels.length !== width * height * 4) {
       throw new RangeError('Invalid RGBA texture dimensions or data length.');
@@ -172,6 +180,21 @@ export class ColorRenderer {
     const data = new Uint8Array(pixels);
     this.uploadTexture(data, width, height);
     this.pixels = { data, width, height };
+    this.hasSource = true;
+  }
+
+  /** Upload a decoded video frame directly. Retains neither the video nor a frame copy. */
+  uploadSource(video: HTMLVideoElement): void {
+    const { texture } = this.ready();
+    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight ||
+        video.videoWidth > this.maximumTexture || video.videoHeight > this.maximumTexture) {
+      throw new RangeError('Video frame is unavailable or exceeds texture limits.');
+    }
+    const gl = this.gl;
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+    this.pixels = undefined;
+    this.hasSource = true;
   }
 
   resize(width: number, height: number): void {
@@ -189,7 +212,7 @@ export class ColorRenderer {
 
   render(settings: RenderSettings = this.settings): void {
     const { program, texture, uniforms } = this.ready();
-    if (!this.pixels) throw new Error('No source texture has been uploaded.');
+    if (!this.hasSource) throw new Error('No source texture has been uploaded.');
     const gl = this.gl;
     const key = settings.type + ':' + settings.strength + ':' + (settings.split ?? 0);
     gl.useProgram(program);
@@ -234,6 +257,8 @@ export class ColorRenderer {
     }
     this.resources = undefined;
     this.pixels = undefined;
+    this.hasSource = false;
     this.disposed = true;
+    this.gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
 }
