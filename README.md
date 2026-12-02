@@ -8,7 +8,7 @@ A free web app that shows how people with color vision deficiency (CVD, daltonis
 
 ## Status
 
-Planning. Phase 1 (simulator + short guidance) is being specified. See [docs/SPEC.md](docs/SPEC.md) and [docs/DECISIONS.md](docs/DECISIONS.md).
+Planning. Phase 1 (simulator + short guidance) is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Principles
 

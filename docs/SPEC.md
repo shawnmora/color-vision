@@ -17,6 +17,8 @@ Someone who uses the app changes one concrete thing for a person with CVD: a mar
 
 ## Phase 1 scope
 
+Full detail in [PHASE1.md](PHASE1.md).
+
 **In:**
 - Simulation of protan, deutan and tritan with a severity slider
 - Live camera, plus photo upload as a fallback
