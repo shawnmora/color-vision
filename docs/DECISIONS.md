@@ -4,6 +4,7 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-02 | Simulator wording: "Original"/"Full" slider ends, generic "Partial simulation"/"Full simulation" labels, and "Share simulation settings" (settings only, no image) | Luciela, Rafaela |
 | 2026-12-02 | UI says "simulation strength", never "severity" | Luciela, Rafaela |
 | 2026-12-02 | A valid share link wins over saved settings but doesn't overwrite them | Luciela, Rafaela |
 | 2026-12-02 | Exact dependency versions for JavaScript, Actions and the Python generator | Luciela |
