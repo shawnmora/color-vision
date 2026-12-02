@@ -48,3 +48,11 @@ This scaffold does not request the camera or implement the simulator. The See an
 ## Translation review
 
 All interface copy is in `src/i18n/{es,ca,en}.json`. T4 checks exact key parity and nonempty strings. Follow `src/i18n/TODO.md`; Catalan still needs a native-speaker review before the Phase 1 gate.
+
+## Renderer check (work-plan step 3)
+
+Open `/color-vision/#/test` to compare the CPU reference and WebGL output on the device being tested. The developer-only page runs all 384 cases, reads actual GPU pixels, reports the largest channel difference (must be at most 1), and requires exact zero-strength output. It also checks row orientation and original-left split comparison.
+
+The preview shows the same 16 colors through CPU and GPU paths. Its frame counter counts actual draws at 1280×720, pauses while hidden, and does not claim camera performance. The page labels unavailable WebGL, precision fallback and context loss; a restored context rebuilds resources and repeats the checks.
+
+A desktop pass does not close T2: Shawn still needs to open the deployed page in Android Chrome on the family's phones and record the result. The image-level CPU optimizations in Rafaela's PR #4 review remain for the later photo feature; the per-pixel CPU API remains the reference.
