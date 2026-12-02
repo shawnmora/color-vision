@@ -11,7 +11,7 @@ After Rafaela's code review and Shawn's merge, open the deployed site in Chrome 
 - [ ] Rear camera opens. Approximation label remains visible. Default Deutan / 100% / Split.
 - [ ] All three types and strengths 0, 50 and 100 work. Strength 0 shows the original.
 - [ ] Split divider follows a finger. Original is left; simulation is right. Try portrait and landscape.
-- [ ] Full shows simulation. Original stays unprocessed after tapping it and says \"Original · no simulation\" without type/strength. Split/Full restore the chosen settings and divider.
+- [ ] Full shows simulation. Original stays unprocessed after tapping it and says "Original · no simulation" without type/strength. Split/Full restore the chosen settings and divider.
 - [ ] Portrait preview fills the available width without stretching. Labels remain inside. Scroll controls to change settings while the camera remains visible. Long-press controls: no text selection or touch callout.
 - [ ] Stop camera releases the camera indicator; Start camera resumes it.
 - [ ] Leaving See stops the camera. Re-entering works repeatedly.
@@ -31,3 +31,11 @@ Desktop Chromium, local bundle of the same source, using a synthetic 1280 × 720
 The See smoke checks covered manual stop/start; pagehide/pageshow release/resume; denied permission without repeat requests; no-camera messaging; explicit retry; one unexpected-track-end restart followed by a manual-retry state; WebGL loss/restoration; navigation during a delayed permission response; type/strength controls; keyboard divider movement; and portrait (390 × 844) / landscape (844 × 390) layouts without horizontal overflow. The local synthetic harness is not shipped. The screenshot in this PR uses synthetic video.
 
 CI runs the pinned Vite production build, ESLint, TypeScript and 465 unit tests, including lifecycle race and frame-deduplication tests. This verification does **not** close the physical-phone checklist or N1.
+
+## Original option and portrait corrections
+
+Following Shawn's phone feedback, Hold was replaced by persistent Split / Full / Original. Desktop Chromium with synthetic 720 × 1280 portrait video: Original matched Full at zero strength exactly (maximum channel difference 0); returning to Full restored Tritan / 60% and changed the pixels back to simulation. Original's status read exactly "Original · no simulation" in English and "Original · sin simulación" in Spanish. Returning to Split preserved a divider position of 55%.
+
+At 390 × 844 and 320 × 640, the portrait canvas filled the preview width (390 and 320 CSS pixels respectively), both split labels stayed inside, and there was no horizontal page overflow. At 320 × 640 the controls scrolled independently to the strength slider and camera details while the preview remained visible. At 844 × 390, controls sat beside the preview; a 1280 × 720 synthetic source retained its aspect ratio. Controls reported `user-select: none`; `-webkit-touch-callout: none` is included for touch browsers. No Hold control or hint remained in the DOM, and no console errors/warnings were recorded.
+
+The updated screenshot uses synthetic portrait video. Tall source frames are centre-cropped vertically to fill the preview width without stretching. These browser checks do not replace checking Android long-press behavior, real camera use or N1 on the phones.

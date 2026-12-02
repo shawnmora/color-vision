@@ -120,7 +120,7 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .split-divider::before { content: ''; position: absolute; inset: 0 auto; width: 2px; transform: translateX(calc(-1 * var(--handle-shift, 0px))); background: white; box-shadow: 0 0 0 1px #14202d; }
 .divider-grip { z-index: 1; background: #f5f3ed; color: #14202d; border: 1px solid #14202d; border-radius: 22px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; }
 .split-divider:focus-visible { outline: 3px solid white; outline-offset: -3px; }
-.camera-message { color: #fff; max-width: 580px; padding: 24px; text-align: center; }
+.camera-message { color: #fff; max-width: 580px; max-height: 100%; min-height: 0; padding: 24px; text-align: center; overflow-y: auto; overscroll-behavior: contain; }
 .camera-message p { margin: 0 0 12px; font-size: 16px; }
 .camera-message p:empty { display: none; }
 .camera-message button { margin: 0 0 12px; }
