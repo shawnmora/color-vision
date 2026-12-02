@@ -4,6 +4,10 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-02 | UI says "simulation strength", never "severity" | Luciela, Rafaela |
+| 2026-12-02 | A valid share link wins over saved settings but doesn't overwrite them | Luciela, Rafaela |
+| 2026-12-02 | Exact dependency versions for JavaScript, Actions and the Python generator | Luciela |
+| 2026-12-02 | Translation files and parity test from the scaffold PR | Luciela |
 | 2026-12-02 | Repository `color-vision`, public, MIT license | Shawn |
 | 2026-12-02 | Hosting on GitHub Pages | Shawn, Rafaela |
 | 2026-12-02 | Family testing on Android; iPhone checked separately | Shawn, Luciela |

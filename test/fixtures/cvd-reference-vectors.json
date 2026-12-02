@@ -1,0 +1,6155 @@
+{
+ "tolerance": 1,
+ "note": "8-bit sRGB in and out. Each channel may differ by at most `tolerance`, except 'zero' cases, which must match exactly.",
+ "checks": {
+  "grid": "matched against DaltonLens at strengths 0.3, 0.6, 1.0",
+  "off-grid": "strengths 0.05, 0.53, 0.55, 0.95; verified by the interpolation identity, not DaltonLens",
+  "zero": "strength 0 returns the input exactly"
+ },
+ "vectors": [
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    208,
+    74,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    214,
+    99,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    42
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    182,
+    242,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    176,
+    237,
+    37
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    69,
+    249,
+    158
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    57,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    46,
+    254
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    52,
+    228
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    250,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    252,
+    26
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    250,
+    141
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    164,
+    247,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    154,
+    240,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    39,
+    253,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    193,
+    93,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    198,
+    109,
+    253
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    250,
+    54,
+    225
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    222,
+    140,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    227,
+    151,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    125,
+    78
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    95,
+    43,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    98,
+    51,
+    127
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    125,
+    22,
+    112
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    121,
+    75,
+    14
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    123,
+    81,
+    17
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    140,
+    67,
+    44
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    231,
+    189,
+    193
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    234,
+    193,
+    192
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    192
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    100,
+    132,
+    32
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    98,
+    129,
+    39
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    49,
+    136,
+    88
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    162,
+    203,
+    236
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    158,
+    200,
+    235
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    234
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.3,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    179,
+    68,
+    57
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.3,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    184,
+    88,
+    56
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.3,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    18,
+    64
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    167,
+    89,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    187,
+    125,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    61
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    227,
+    235,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    214,
+    225,
+    49
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    97,
+    243,
+    215
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    75,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    56,
+    253
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    75,
+    195
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    247,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    250,
+    39
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    246,
+    193
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    206,
+    243,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    188,
+    230,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    56,
+    251,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    132,
+    115,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    154,
+    136,
+    251
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    245,
+    77,
+    190
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    196,
+    144,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    210,
+    163,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    121,
+    109
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    63,
+    54,
+    129
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    75,
+    65,
+    126
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    123,
+    34,
+    93
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    106,
+    78,
+    11
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    114,
+    88,
+    16
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    141,
+    66,
+    59
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    213,
+    192,
+    193
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    221,
+    200,
+    192
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    191
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    124,
+    128,
+    26
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    117,
+    123,
+    42
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    60,
+    133,
+    118
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    177,
+    203,
+    236
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    168,
+    195,
+    235
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    134,
+    206,
+    234
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 0.6,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    143,
+    80,
+    57
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 0.6,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    160,
+    109,
+    54
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 0.6,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    16,
+    68
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    109,
+    95,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    163,
+    144,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    78
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    229,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    239,
+    214,
+    58
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    124,
+    234,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    89,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    61,
+    251
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    96,
+    135
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    244,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    250,
+    49
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    239,
+    242
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    237,
+    242,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    208,
+    221,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    73,
+    248,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    127,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    104,
+    155,
+    250
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    238,
+    99,
+    120
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    166,
+    145,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    196,
+    174,
+    0
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    117,
+    138
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    0,
+    61,
+    131
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    48,
+    75,
+    125
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    119,
+    46,
+    57
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    89,
+    78,
+    10
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    106,
+    94,
+    17
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    142,
+    63,
+    74
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    193,
+    193,
+    193
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    211,
+    206,
+    192
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    190
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    142,
+    125,
+    14
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    130,
+    117,
+    45
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    72,
+    128,
+    147
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    190,
+    203,
+    237
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    175,
+    191,
+    235
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    134,
+    206,
+    233
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "protan",
+   "strength": 1.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    92,
+    85,
+    59
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "deutan",
+   "strength": 1.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    139,
+    126,
+    53
+   ]
+  },
+  {
+   "check": "grid",
+   "type": "tritan",
+   "strength": 1.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    12,
+    73
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    247,
+    32,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    247,
+    44,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    13
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    85,
+    252,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    84,
+    252,
+    12
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    25,
+    254,
+    67
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    22,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    17,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    17,
+    251
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    254,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    254,
+    6
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    254,
+    60
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    76,
+    253,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    73,
+    252,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    11,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    245,
+    41,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    245,
+    49,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    254,
+    18,
+    250
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    249,
+    131,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    250,
+    133,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    127,
+    29
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    122,
+    15,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    123,
+    19,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    128,
+    4,
+    126
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    136,
+    70,
+    18
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    136,
+    72,
+    18
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    139,
+    69,
+    25
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    251,
+    183,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    251,
+    184,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    55,
+    138,
+    34
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    54,
+    137,
+    35
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    37,
+    138,
+    48
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    141,
+    205,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    140,
+    205,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.05,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    213,
+    36,
+    59
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.05,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    213,
+    44,
+    59
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.05,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    20,
+    61
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    176,
+    87,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    193,
+    120,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    57
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    219,
+    236,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    208,
+    228,
+    47
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    92,
+    244,
+    204
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    71,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    55,
+    253
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    70,
+    203
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    248,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    251,
+    36
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    247,
+    183
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    198,
+    244,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    182,
+    233,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    53,
+    252,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    147,
+    111,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    164,
+    131,
+    252
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    246,
+    73,
+    199
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    202,
+    143,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    213,
+    161,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    122,
+    102
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    71,
+    52,
+    129
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    80,
+    62,
+    126
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    123,
+    32,
+    98
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    109,
+    77,
+    12
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    116,
+    87,
+    16
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    140,
+    66,
+    56
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    217,
+    191,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    223,
+    199,
+    192
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    192
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    120,
+    129,
+    28
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    114,
+    125,
+    42
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    58,
+    133,
+    112
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    174,
+    203,
+    236
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    166,
+    196,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    234
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.53,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    151,
+    78,
+    57
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.53,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    165,
+    105,
+    54
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.53,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    16,
+    67
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    174,
+    88,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    191,
+    122,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    58
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    221,
+    236,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    210,
+    227,
+    48
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    93,
+    244,
+    207
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    72,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    55,
+    253
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    72,
+    201
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    248,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    251,
+    37
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    246,
+    186
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    200,
+    244,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    184,
+    232,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    54,
+    251,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    143,
+    112,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    161,
+    132,
+    252
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    246,
+    74,
+    196
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    200,
+    144,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    212,
+    162,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    122,
+    104
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    69,
+    52,
+    129
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    79,
+    63,
+    126
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    123,
+    32,
+    97
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    108,
+    78,
+    12
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    115,
+    87,
+    16
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    140,
+    66,
+    57
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    215,
+    191,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    223,
+    199,
+    192
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    191
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    121,
+    129,
+    27
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    115,
+    124,
+    42
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    58,
+    133,
+    114
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    175,
+    203,
+    236
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    167,
+    196,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    234
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.55,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    149,
+    79,
+    57
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.55,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    164,
+    106,
+    54
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.55,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    16,
+    67
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    117,
+    95,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    166,
+    142,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    76
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    230,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    236,
+    215,
+    58
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    121,
+    235,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    87,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    61,
+    252
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    93,
+    144
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    244,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    250,
+    48
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    240,
+    237
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    234,
+    242,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    206,
+    222,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    71,
+    249,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    126,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    111,
+    153,
+    250
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    239,
+    96,
+    131
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    169,
+    145,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    198,
+    173,
+    0
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    117,
+    134
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    0,
+    60,
+    131
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    52,
+    74,
+    126
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    120,
+    44,
+    63
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    91,
+    78,
+    10
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    107,
+    94,
+    17
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    142,
+    63,
+    73
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    196,
+    193,
+    193
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    212,
+    206,
+    192
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    190
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    140,
+    126,
+    16
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    129,
+    118,
+    45
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    70,
+    129,
+    144
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    189,
+    203,
+    237
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    175,
+    192,
+    235
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    134,
+    206,
+    233
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "protan",
+   "strength": 0.95,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    99,
+    85,
+    59
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "deutan",
+   "strength": 0.95,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    141,
+    124,
+    53
+   ]
+  },
+  {
+   "check": "off-grid",
+   "type": "tritan",
+   "strength": 0.95,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    13,
+    72
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "red",
+   "input": [
+    255,
+    0,
+    0
+   ],
+   "expected": [
+    255,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    0,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    0,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "green",
+   "input": [
+    0,
+    255,
+    0
+   ],
+   "expected": [
+    0,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "blue",
+   "input": [
+    0,
+    0,
+    255
+   ],
+   "expected": [
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "yellow",
+   "input": [
+    255,
+    255,
+    0
+   ],
+   "expected": [
+    255,
+    255,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "cyan",
+   "input": [
+    0,
+    255,
+    255
+   ],
+   "expected": [
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    255,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    255,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "magenta",
+   "input": [
+    255,
+    0,
+    255
+   ],
+   "expected": [
+    255,
+    0,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "white",
+   "input": [
+    255,
+    255,
+    255
+   ],
+   "expected": [
+    255,
+    255,
+    255
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "black",
+   "input": [
+    0,
+    0,
+    0
+   ],
+   "expected": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "mid-gray",
+   "input": [
+    128,
+    128,
+    128
+   ],
+   "expected": [
+    128,
+    128,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    128,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    128,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "orange",
+   "input": [
+    255,
+    128,
+    0
+   ],
+   "expected": [
+    255,
+    128,
+    0
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    128,
+    0,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    128,
+    0,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "purple",
+   "input": [
+    128,
+    0,
+    128
+   ],
+   "expected": [
+    128,
+    0,
+    128
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    139,
+    69,
+    19
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    139,
+    69,
+    19
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "brown",
+   "input": [
+    139,
+    69,
+    19
+   ],
+   "expected": [
+    139,
+    69,
+    19
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    193
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    193
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "pink",
+   "input": [
+    255,
+    182,
+    193
+   ],
+   "expected": [
+    255,
+    182,
+    193
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    34,
+    139,
+    34
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    34,
+    139,
+    34
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "leaf-green",
+   "input": [
+    34,
+    139,
+    34
+   ],
+   "expected": [
+    34,
+    139,
+    34
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    235
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    235
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "sky-blue",
+   "input": [
+    135,
+    206,
+    235
+   ],
+   "expected": [
+    135,
+    206,
+    235
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "protan",
+   "strength": 0.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    20,
+    60
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "deutan",
+   "strength": 0.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    20,
+    60
+   ]
+  },
+  {
+   "check": "zero",
+   "type": "tritan",
+   "strength": 0.0,
+   "name": "marker-red",
+   "input": [
+    220,
+    20,
+    60
+   ],
+   "expected": [
+    220,
+    20,
+    60
+   ]
+  }
+ ]
+}

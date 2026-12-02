@@ -1,0 +1,6 @@
+# Exact versions used to generate data/cvd-constants.json and the reference vectors.
+# Python 3.13
+colour-science==0.4.7
+daltonlens==0.1.5
+numpy==2.5.3
+Pillow==13.0.0.post1
