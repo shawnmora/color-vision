@@ -22,3 +22,11 @@ After Rafaela's code review and Shawn's merge, open the deployed site in Chrome 
 - [ ] Only app assets appear in Network; camera frames stay on the device.
 
 Record browser, source/output dimensions, FPS range and any failures with each phone's result. The photo fallback, freeze, share links and iPhone acceptance remain later Phase 1 gates.
+
+## Step 4 implementation verification
+
+Desktop Chromium, local bundle of the same source, using a synthetic 1280 × 720 canvas video (no physical camera permission): all 384 GPU reference cases passed with maximum difference 0, highp; the same decoded still frame through video and typed-array uploads matched with maximum difference 0 for 3 types × 3 strengths. Orientation and split checks passed. Browser console showed no errors or warnings during that renderer check.
+
+The See smoke checks covered manual stop/start; pagehide/pageshow release/resume; denied permission without repeat requests; no-camera messaging; explicit retry; one unexpected-track-end restart followed by a manual-retry state; WebGL loss/restoration; navigation during a delayed permission response; type/strength controls; keyboard divider movement; and portrait (390 × 844) / landscape (844 × 390) layouts without horizontal overflow. The local synthetic harness is not shipped. The screenshot in this PR uses synthetic video.
+
+CI runs the pinned Vite production build, ESLint, TypeScript and 465 unit tests, including lifecycle race and frame-deduplication tests. This verification does **not** close the physical-phone checklist or N1.

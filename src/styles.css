@@ -113,8 +113,8 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .camera-image:focus-visible { outline-color: #fff; outline-offset: -4px; }
 .split-labels { position: absolute; inset: 12px 8px auto; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
 .split-labels span { background: #14202d; color: white; border-radius: 4px; padding: 3px 8px; font-size: 16px; }
-.split-divider { position: absolute; inset: 0 auto 0 50%; width: 44px; transform: translateX(-50%); cursor: ew-resize; touch-action: none; display: flex; align-items: center; justify-content: center; }
-.split-divider::before { content: ''; position: absolute; inset: 0 auto; width: 2px; background: white; box-shadow: 0 0 0 1px #14202d; }
+.split-divider { position: absolute; inset: 0 auto 0 50%; width: 44px; transform: translateX(calc(-50% + var(--handle-shift, 0px))); cursor: ew-resize; touch-action: none; display: flex; align-items: center; justify-content: center; }
+.split-divider::before { content: ''; position: absolute; inset: 0 auto; width: 2px; transform: translateX(calc(-1 * var(--handle-shift, 0px))); background: white; box-shadow: 0 0 0 1px #14202d; }
 .divider-grip { z-index: 1; background: #f5f3ed; color: #14202d; border: 1px solid #14202d; border-radius: 22px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; }
 .split-divider:focus-visible { outline: 3px solid white; outline-offset: -3px; }
 .camera-message { color: #fff; max-width: 580px; padding: 24px; text-align: center; }

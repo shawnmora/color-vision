@@ -102,9 +102,12 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     image.style.height = video.videoHeight * scale + 'px';
   }
 
-  function redraw(): void {
-    if (!hasFrame || !renderer || contextLost) return;
-    renderer.render({ type, strength: holding ? 0 : strength, split: mode === 'split' ? split : 0 });
+  function redraw(): boolean {
+    if (!hasFrame || !renderer || contextLost) return false;
+    try {
+      renderer.render({ type, strength: holding ? 0 : strength, split: mode === 'split' ? split : 0 });
+      return true;
+    } catch { failedGraphics(); return false; }
   }
 
   function update(): void {
@@ -137,6 +140,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     divider.setAttribute('aria-label', d.seeDivider);
     divider.setAttribute('aria-valuenow', String(Math.round(split * 100)));
     divider.style.left = (split * 100) + '%';
+    const handleCenter = Math.max(22, Math.min(image.clientWidth - 22, image.clientWidth * split));
+    divider.style.setProperty('--handle-shift', (handleCenter - image.clientWidth * split) + 'px');
     divider.hidden = mode !== 'split';
     get('split-labels').hidden = mode !== 'split';
     get('hold-hint').hidden = mode !== 'hold';
@@ -191,7 +196,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         renderer.uploadSource(video);
         const first = !hasFrame;
         hasFrame = true;
-        redraw();
+        if (!redraw()) return;
         meter.frame();
         if (first) update();
         get('camera-resolution').textContent = video.videoWidth + ' × ' + video.videoHeight;
@@ -308,8 +313,9 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     if (mode === 'hold' && [' ', 'Enter'].includes(event.key)) { event.preventDefault(); releaseHold(); }
   }, { signal });
 
-  const observer = new ResizeObserver(fitImage);
+  const observer = new ResizeObserver(() => { fitImage(); update(); });
   observer.observe(stage);
+  observer.observe(image);
   video.addEventListener('resize', fitImage, { signal });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) controller.hide(); else controller.show();

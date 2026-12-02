@@ -37,6 +37,7 @@ async function renderRoute(): Promise<void> {
   card = undefined;
   document.body.classList.toggle('see-open', route === 'see');
   main.innerHTML = route !== 'home' ? '<p data-i18n="screenLoading"></p>' : home;
+  window.scrollTo(0, 0);
   renderLanguage();
   if (route !== 'home') {
     try {
@@ -45,12 +46,14 @@ async function renderRoute(): Promise<void> {
       if (active !== routeGeneration) return;
       card = mount(main, language);
       renderLanguage();
+      main.focus({ preventScroll: true });
     } catch {
       if (active !== routeGeneration) return;
       main.innerHTML = '<p data-i18n="testLoadError"></p><a href="#/" data-i18n="testBack"></a>';
       renderLanguage();
     }
   }
+  if (route === 'home') main.focus({ preventScroll: true });
 }
 
 selector?.addEventListener('change', () => {
