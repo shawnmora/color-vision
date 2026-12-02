@@ -64,12 +64,10 @@
   "seeCompare": "Comparar",
   "seeSplit": "Dividida",
   "seeFull": "Completa",
-  "seeHold": "Mantenir per veure original",
   "seeOriginal": "Original",
   "seeSimulation": "Simulació",
   "seeFullStrength": "Màxima",
   "seeDivider": "Zona original, percentatge de l'amplada de la imatge",
-  "seeHoldHint": "Mantén premuda la imatge per veure l'original. Amb teclat, mantén Espai o Retorn.",
   "seeProtanHint": "Vermells més foscos",
   "seeDeutanHint": "Es confonen vermell i verd",
   "seeTritanHint": "Es confonen blau i groc",
@@ -104,5 +102,6 @@
   "testVideoPassed": "Les càrregues de vídeo i píxels coincideixen (diferència màxima: {difference}).",
   "testVideoFailed": "Les càrregues de vídeo i píxels difereixen en més d'1.",
   "testVideoUnavailable": "La comprovació de vídeo no està disponible aquí. Continua sense verificar.",
-  "testPartial": "Referències correctes; falta verificar la càrrega de vídeo."
+  "testPartial": "Referències correctes; falta verificar la càrrega de vídeo.",
+  "seeOriginalStatus": "Original · sense simulació"
 }

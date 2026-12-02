@@ -101,29 +101,32 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .source-video { position: fixed; bottom: 0; left: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .see-open .page { max-width: none; padding: 0; }
 .see-open .page > .header, .see-open .footer { display: none; }
-.see-screen { min-height: 100dvh; background: #f5f3ed; }
-.see-toolbar { position: sticky; top: 0; z-index: 3; background: #f5f3ed; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid #aeb8b6; }
+.see-open { overflow: hidden; }
+.see-screen { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(120px, 1fr) auto; background: #f5f3ed; overflow: hidden; }
+.see-toolbar { z-index: 3; background: #f5f3ed; display: flex; align-items: center; gap: 12px; padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left)); border-bottom: 1px solid #aeb8b6; }
 .see-back { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .see-status { flex: 1; margin: 0; font-size: 16px; line-height: 1.4; font-weight: 600; }
 .see-screen button { font: inherit; font-size: 16px; line-height: 1.3; min-height: 44px; border: 1px solid #718a81; border-radius: 7px; padding: 9px 14px; background: #faf9f5; color: #233346; cursor: pointer; }
-.camera-stage { position: relative; display: flex; justify-content: center; align-items: center; height: clamp(240px, 42dvh, 640px); background: #14202d; overflow: hidden; }
-.camera-image { position: relative; flex-shrink: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
-.camera-image canvas { display: block; width: 100%; height: 100%; }
-.camera-image[role="button"] { cursor: pointer; }
-.camera-image:focus-visible { outline-color: #fff; outline-offset: -4px; }
-.split-labels { position: absolute; inset: 12px 8px auto; display: flex; justify-content: space-between; gap: 8px; pointer-events: none; }
-.split-labels span { background: #14202d; color: white; border-radius: 4px; padding: 3px 8px; font-size: 16px; }
+.see-screen button, .see-toolbar, .see-controls { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.camera-stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; background: #14202d; overflow: hidden; }
+.camera-image { position: absolute; inset: 0; user-select: none; -webkit-user-select: none; }
+/* Fit the source width, preserving aspect ratio. Tall video is cropped vertically,
+   so the shader and divider always share the visible horizontal coordinate space. */
+.camera-image canvas { position: absolute; top: 50%; left: 0; transform: translateY(-50%); display: block; width: 100%; height: auto; }
+.split-labels { position: absolute; inset: 10px 8px auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; pointer-events: none; }
+.split-labels span { min-width: 0; max-width: 100%; justify-self: start; overflow-wrap: anywhere; background: #14202d; color: white; border-radius: 4px; padding: 3px 8px; font-size: 16px; line-height: 1.4; }
+.split-labels span:last-child { justify-self: end; }
 .split-divider { position: absolute; inset: 0 auto 0 50%; width: 44px; transform: translateX(calc(-50% + var(--handle-shift, 0px))); cursor: ew-resize; touch-action: none; display: flex; align-items: center; justify-content: center; }
 .split-divider::before { content: ''; position: absolute; inset: 0 auto; width: 2px; transform: translateX(calc(-1 * var(--handle-shift, 0px))); background: white; box-shadow: 0 0 0 1px #14202d; }
 .divider-grip { z-index: 1; background: #f5f3ed; color: #14202d; border: 1px solid #14202d; border-radius: 22px; width: 44px; height: 44px; display: grid; place-items: center; font-size: 24px; }
 .split-divider:focus-visible { outline: 3px solid white; outline-offset: -3px; }
-.camera-message { color: #fff; max-width: 580px; padding: 24px; text-align: center; }
+.camera-message { color: #fff; max-width: 580px; max-height: 100%; min-height: 0; padding: 24px; text-align: center; overflow-y: auto; overscroll-behavior: contain; }
 .camera-message p { margin: 0 0 12px; font-size: 16px; }
 .camera-message p:empty { display: none; }
 .camera-message button { margin: 0 0 12px; }
-.see-controls { max-width: 820px; margin: auto; padding: 16px 20px max(20px, env(safe-area-inset-bottom)); }
-.see-controls fieldset { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
-.see-controls legend { padding: 0; margin-bottom: 7px; font-size: 16px; font-weight: 600; }
+.see-controls { width: 100%; max-width: 820px; max-height: 50vh; max-height: 50dvh; min-height: 0; margin: 0 auto; padding: 10px 20px max(12px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.see-controls fieldset { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
+.see-controls legend { padding: 0; margin-bottom: 5px; font-size: 16px; font-weight: 600; }
 .segmented { display: flex; gap: 8px; }
 .segmented button { flex: 1; min-width: 0; }
 .segmented button[aria-pressed="true"] { background: #233346; color: white; border-color: #233346; }
@@ -140,15 +143,17 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .camera-details dl div { display: flex; gap: 20px; justify-content: space-between; }
 .camera-details dd { margin: 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 480px) {
-  .see-toolbar { gap: 10px; flex-wrap: wrap; }
+  .see-toolbar { gap: 4px 10px; flex-wrap: wrap; }
   .see-status { order: -1; flex-basis: 100%; }
   .see-back { flex: 1; }
   .see-controls { padding-left: 14px; padding-right: 14px; }
   .segmented { gap: 6px; }
   .mode-controls button { padding: 8px 6px; }
 }
-@media (orientation: landscape) and (max-height: 600px) {
-  .camera-stage { height: 65dvh; min-height: 180px; }
+@media (orientation: landscape) and (min-width: 600px) {
+  .see-screen { grid-template-columns: minmax(0, 1fr) minmax(280px, 42%); grid-template-rows: auto minmax(0, 1fr); }
+  .see-toolbar { grid-column: 1 / -1; }
+  .see-controls { height: 100%; max-height: none; border-left: 1px solid #aeb8b6; }
 }
 @media (max-width: 760px) {
   .check-metrics { grid-template-columns: repeat(2, 1fr); gap: 10px; }

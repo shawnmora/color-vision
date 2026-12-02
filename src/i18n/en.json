@@ -64,12 +64,10 @@
   "seeCompare": "Compare",
   "seeSplit": "Split",
   "seeFull": "Full",
-  "seeHold": "Hold for original",
   "seeOriginal": "Original",
   "seeSimulation": "Simulation",
   "seeFullStrength": "Full",
   "seeDivider": "Original area, percentage of image width",
-  "seeHoldHint": "Hold the image to see the original. With a keyboard, hold Space or Enter.",
   "seeProtanHint": "Reds look darker",
   "seeDeutanHint": "Red and green mix up",
   "seeTritanHint": "Blue and yellow mix up",
@@ -104,5 +102,6 @@
   "testVideoPassed": "Video and pixel uploads match (largest difference: {difference}).",
   "testVideoFailed": "Video and pixel uploads differ by more than 1.",
   "testVideoUnavailable": "Video upload check unavailable here. It remains unverified.",
-  "testPartial": "Reference cases passed; video upload remains unverified."
+  "testPartial": "Reference cases passed; video upload remains unverified.",
+  "seeOriginalStatus": "Original · no simulation"
 }

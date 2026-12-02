@@ -64,12 +64,10 @@
   "seeCompare": "Comparar",
   "seeSplit": "Dividida",
   "seeFull": "Completa",
-  "seeHold": "Mantener para ver original",
   "seeOriginal": "Original",
   "seeSimulation": "Simulación",
   "seeFullStrength": "Máxima",
   "seeDivider": "Zona original, porcentaje del ancho de la imagen",
-  "seeHoldHint": "Mantén pulsada la imagen para ver el original. Con teclado, mantén Espacio o Intro.",
   "seeProtanHint": "Rojos más oscuros",
   "seeDeutanHint": "Se confunden rojo y verde",
   "seeTritanHint": "Se confunden azul y amarillo",
@@ -104,5 +102,6 @@
   "testVideoPassed": "Las cargas de vídeo y píxeles coinciden (diferencia máxima: {difference}).",
   "testVideoFailed": "Las cargas de vídeo y píxeles difieren en más de 1.",
   "testVideoUnavailable": "La comprobación de vídeo no está disponible aquí. Sigue sin verificar.",
-  "testPartial": "Referencias correctas; falta verificar la carga de vídeo."
+  "testPartial": "Referencias correctas; falta verificar la carga de vídeo.",
+  "seeOriginalStatus": "Original · sin simulación"
 }
