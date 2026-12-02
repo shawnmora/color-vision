@@ -21,7 +21,7 @@ function validateRgb(rgb: Rgb, maximum: number, integer: boolean): void {
   if (
     !Array.isArray(rgb) ||
     rgb.length !== 3 ||
-    !rgb.every((channel) =>
+    ![rgb[0], rgb[1], rgb[2]].every((channel) =>
       Number.isFinite(channel) &&
       channel >= 0 &&
       channel <= maximum &&

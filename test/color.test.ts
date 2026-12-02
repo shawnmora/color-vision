@@ -9,6 +9,7 @@ import {
 
 describe('T1: committed reference vectors', () => {
   it('keeps all 384 cases, including grid, off-grid and exact zero cases', () => {
+    expect(fixture.tolerance).toBe(1);
     expect(fixture.vectors).toHaveLength(384);
     expect(fixture.vectors.filter((vector) => vector.check === 'grid')).toHaveLength(144);
     expect(fixture.vectors.filter((vector) => vector.check === 'off-grid')).toHaveLength(192);
@@ -124,6 +125,14 @@ describe('simulation input contract', () => {
       expect(() => simulateLinearRgb(color, 'deutan', 1)).toThrow(RangeError);
     },
   );
+
+  it('rejects missing channels at the JavaScript boundary', () => {
+    // @ts-expect-error Deliberately test a tuple with missing channels.
+    expect(() => simulateRgb8([0, 0], 'deutan', 1)).toThrow(RangeError);
+    const sparse = new Array<number>(3);
+    // @ts-expect-error JavaScript can supply a sparse array instead of an RGB tuple.
+    expect(() => simulateRgb8(sparse, 'deutan', 0)).toThrow(RangeError);
+  });
 
   it('rejects unsupported types at the JavaScript boundary', () => {
     expect(isCvdType('deutan')).toBe(true);
