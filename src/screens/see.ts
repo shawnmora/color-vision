@@ -94,7 +94,6 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let graphicsError: TranslationKey | undefined;
   let stopFrames: (() => void) | undefined;
   let fpsTimer: ReturnType<typeof setInterval> | undefined;
-  let controller: CameraController;
 
   function fitImage(): void {
     if (!video.videoWidth || !video.videoHeight) return;
@@ -229,7 +228,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     }
   }
 
-  controller = new CameraController({ video, onState(next) {
+  const controller = new CameraController({ video, onState(next) {
     state = next;
     if (next.kind === 'live') beginFrames();
     else endFrames();
