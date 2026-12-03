@@ -79,4 +79,12 @@ Use **Full screen** on See to hide browser chrome where the standard Fullscreen 
 
 `src/color/image.ts` supplies the static-image CPU fallback: one validation, a 256-entry sRGB lookup table, and matrices prepared once per setting, including both tritan planes. The per-pixel API stays unchanged as the independent reference. The image API preserves alpha and input bytes, and exact zero strength. CPU rendering caches the simulated image; moving the divider only composites original and simulated canvases. Without WebGL, the image is limited to 2 MP and a 4096 px edge. Frozen/photos also fall back to CPU if their WebGL context is lost. Live camera processing still requires WebGL.
 
-Step 4 acceptance on both phones is recorded in [DEVICE-TESTS.md](docs/DEVICE-TESTS.md); Freeze and Photo still need phone acceptance after review and merge.
+Steps 4 and 5 passed on both family Android phones, as reported by Shawn in [DEVICE-TESTS.md](docs/DEVICE-TESTS.md).
+
+## Share links and saved settings (work-plan step 6)
+
+**Share this view** uses native sharing when available, otherwise copies a settings-only link and says **Link copied**. If clipboard access is blocked, a selectable link is shown. Cancelling native sharing does not copy anything. The translated shared text calls the view an approximation. Neither photos nor camera frames are shared.
+
+Links have the format `#/see?v=1&t=deutan&s=100`. Only the fragment carries settings; generated links remove any existing outer query. Incoming links override type and strength without overwriting local preferences. If the saved compare mode is Original, the link uses Split for this visit so the simulation is visible; saved Split or Full stays as chosen. Unknown versions show all defaults and the translated newer-version message; the first simulation-control change clears that note. After applying a link, `replaceState` clears its query to `#/see`; reloading then uses saved settings. T3 covers parsing, duplicates, rounding, precedence, URL contents, sharing and blocked storage.
+
+Type, strength and Split / Full / Original are saved only when a control changes, inside try/catch. Language remains a separate preference. CPU still-image control draws coalesce through requestAnimationFrame; live video processing is unchanged. Back to camera is hidden without live rendering, and an initial decode error appears only once.

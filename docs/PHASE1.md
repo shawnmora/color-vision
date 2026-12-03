@@ -117,7 +117,7 @@ The settings go in the URL fragment (after `#`), which browsers never send to th
 
 | Field | Values | Missing or invalid |
 | --- | --- | --- |
-| `v` | Format version. Phase 1 writes `1`. | Missing: treat as `1`. Not a whole number, or higher than this app knows: ignore `t` and `s`, open See with the defaults, and show "This link was made by a newer version. Showing the default view." |
+| `v` | Format version. Phase 1 writes `1`. | Missing: treat as `1`. Unknown (including a non-whole number), or higher than this app knows: ignore `t` and `s`, open See with the defaults, and show "This link was made by a newer version. Showing the default view." |
 | `t` | `protan`, `deutan`, `tritan` (lowercase) | Use the default (`deutan`) |
 | `s` | 0–100 | Not a number: use the default (100). Out of range: clamp to 0–100. Otherwise round to the nearest 10. |
 
@@ -125,14 +125,15 @@ Unknown fields are ignored. If a field appears twice, the first one counts.
 
 ### Which settings win
 
-1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position.
+1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position. If the device's saved comparison mode is Original, use Split for this visit so the recipient sees the simulation, without changing saved settings. Saved Split or Full is retained; an unsupported version opens all defaults.
 2. **A link doesn't overwrite this device's saved settings.** They're saved again only when the person changes a control on See.
 3. **No link:** use this device's saved settings, or the defaults if there are none or storage is blocked.
 4. After a link is applied, remove the query from the address bar (`history.replaceState` to `#/see`), so reloading doesn't reapply it over later changes.
+5. Clear the newer-version note after the first simulation-control change, including moving the divider.
 
 ### Wording
 
-- Button: **Share simulation settings**
+- Button: **Share this view** (Shawn).
 - Shared text, with the link after it: "See how colors can look with [type] color vision. This is an approximation." `[type]` comes from the translation files (e.g. "deutan").
 - No medical words in shared text: no "diagnosis", "test", "severity" or "my son".
 - Web Share API when the browser has it. Otherwise copy the link and show "Link copied".

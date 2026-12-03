@@ -116,5 +116,14 @@
   "seePhotoDecodeError": "No s'ha pogut obrir aquesta imatge. Prova amb un JPEG o PNG. Pot ser que aquest navegador no admeti el format, com HEIC.",
   "seeFreezeError": "No s'ha pogut congelar la imatge. Torna-ho a provar.",
   "seePhotoPrivacy": "Les fotos es queden en aquest dispositiu.",
-  "cameraUnexpected": "La càmera s'ha aturat inesperadament."
+  "cameraUnexpected": "La càmera s'ha aturat inesperadament.",
+  "shareView": "Comparteix aquesta vista",
+  "shareText": "Mira com es poden veure els colors amb visió del color {type}. És una aproximació.",
+  "shareProtan": "protan",
+  "shareDeutan": "deutan",
+  "shareTritan": "tritan",
+  "shareCopied": "Enllaç copiat",
+  "shareManual": "Copia l’enllaç de sota per compartir aquesta vista.",
+  "shareLink": "Enllaç a aquesta vista",
+  "shareNewer": "Aquest enllaç es va crear amb una versió més recent. Es mostra la vista predeterminada."
 }

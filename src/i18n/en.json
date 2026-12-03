@@ -116,5 +116,14 @@
   "seePhotoDecodeError": "This image couldn't be opened. Try a JPEG or PNG. This browser may not support the format, such as HEIC.",
   "seeFreezeError": "The frame couldn't be frozen. Try again.",
   "seePhotoPrivacy": "Photos stay on this device.",
-  "cameraUnexpected": "The camera stopped unexpectedly."
+  "cameraUnexpected": "The camera stopped unexpectedly.",
+  "shareView": "Share this view",
+  "shareText": "See how colors can look with {type} color vision. This is an approximation.",
+  "shareProtan": "protan",
+  "shareDeutan": "deutan",
+  "shareTritan": "tritan",
+  "shareCopied": "Link copied",
+  "shareManual": "Copy the link below to share this view.",
+  "shareLink": "Link to this view",
+  "shareNewer": "This link was made by a newer version. Showing the default view."
 }
