@@ -22,6 +22,10 @@ export class ColorRenderer {
   private lost = false;
   private hasSource = false;
   private maximumTexture = 0;
+  private maximumImage = 0;
+
+  /** Photo uploads must also fit the output drawing buffer. */
+  get imageLimit(): number { return this.maximumImage; }
 
   constructor(
     private readonly canvas: HTMLCanvasElement,
@@ -143,6 +147,8 @@ export class ColorRenderer {
       gl.uniform3fv(uniforms.u_normal, tritanUniforms.normal);
       this.resources = { program, buffer, texture, uniforms };
       this.maximumTexture = gl.getParameter(gl.MAX_TEXTURE_SIZE) as number;
+      const viewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS) as Int32Array;
+      this.maximumImage = Math.min(this.maximumTexture, viewport[0], viewport[1]);
       this.applied = '';
     } catch (error) {
       gl.deleteProgram(program);
@@ -195,6 +201,21 @@ export class ColorRenderer {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
     this.pixels = undefined;
     this.hasSource = true;
+  }
+
+  /** Snapshot the LAST uploaded video texture, before the camera can advance or stop.
+   * Capture unprocessed bytes so frozen controls never apply a simulation twice. */
+  captureOriginal(): Uint8Array {
+    const previous = { ...this.settings };
+    try {
+      this.render({ ...previous, strength: 0, split: 0 });
+      return this.readPixels();
+    } finally { this.render(previous); }
+  }
+
+  clearSource(): void {
+    this.pixels = undefined;
+    this.hasSource = false;
   }
 
   resize(width: number, height: number): void {

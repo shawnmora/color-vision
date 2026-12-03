@@ -1,4 +1,4 @@
-export type CameraError = 'denied' | 'missing' | 'busy' | 'security' | 'unsupported' | 'playback' | 'other';
+export type CameraError = 'denied' | 'missing' | 'busy' | 'ended' | 'security' | 'unsupported' | 'playback' | 'other';
 export type CameraState =
   | { kind: 'idle' | 'starting' | 'live' | 'paused' | 'stopped' | 'disposed' }
   | { kind: 'error'; error: CameraError };
@@ -75,7 +75,7 @@ export class CameraController {
     if (!this.isVisible()) { this.hide(); return; }
     if (this.automaticRestartUsed) {
       this.wantsCamera = false;
-      this.publish({ kind: 'error', error: 'busy' });
+      this.publish({ kind: 'error', error: 'ended' });
       return;
     }
     this.automaticRestartUsed = true;

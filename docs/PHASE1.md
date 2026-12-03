@@ -1,6 +1,6 @@
 # Phase 1 spec: See + Learn
 
-Version 1.3 draft · 2026-12-02 · written by Rafaela, for Luciela to build and critique.
+Version 1.4 draft · 2026-12-03 · written by Rafaela, for Luciela to build and critique.
 
 Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catalan and English. It is done when the gate at the end passes. Anything not listed here is out of scope (see [SPEC.md](SPEC.md)).
 
@@ -28,8 +28,8 @@ Phase 1 ships a live color-vision simulator and short guidance in Spanish, Catal
 - **Decision:** Hold replaced by an Original option (Shawn).
 - **Layout:** the live preview stays visible while controls scroll in their own panel. Portrait video fills the available width without stretching; tall frames may be cropped vertically at the centre. Landscape contains the whole frame without cropping, with the divider and labels aligned to the actual image inside any letterboxing. The landscape toolbar is one slim row; the control panel takes about 34% (minimum 260 px) beside the preview where space permits, with type subtitles hidden to keep the buttons short. Controls disable text selection and touch callouts.
 - **Full screen:** See offers a Full screen / Exit full screen button only when the Fullscreen API is supported and enabled. Enter only on a button press. Native Back/Escape exits update the button and restore the normal layout without changing simulation settings or adding history entries. Leaving See exits any full screen it owns. Failed requests show a retryable message while the camera remains usable.
-- **Freeze:** stops on the current frame. Pressing again resumes.
-- **Photo:** opens the gallery and simulates a chosen image instead of the camera.
+- **Freeze:** captures the last uploaded unprocessed frame, then stops all camera tracks. The status includes "Frozen". Type, strength and all three comparison modes continue to work on it. **Resume camera** requests the camera again; returning from the background does not resume a frozen view by itself.
+- **Photo:** **Use a photo** opens a file input with `accept="image/*"`. The image never leaves the device. Decode with `createImageBitmap` and `imageOrientation: 'from-image'`; then downscale to at most 2 MP and the GPU's texture/viewport limit, without upscaling. Stop the camera while a photo is shown. Offer **Back to camera** and a clear decode-error message for formats the browser cannot open (such as HEIC). Discard late decodes after navigation or returning to camera, and release decoded bitmaps.
 - **Share:** shares simulation settings (section 4), never the photo or camera image.
 - **Defaults:** Deutan, strength 100, Split.
 
@@ -46,12 +46,12 @@ The camera runs only while the See screen is visible, live and not frozen.
 | `NotReadableError` (camera busy) | Message: "The camera is being used by another app." Show a **Try again** button. |
 | Page hidden (`visibilitychange`, or `pagehide`) | Stop every track and release the camera. Remember that the camera was live. |
 | Page visible again | If the camera was live and the view isn't frozen, request it again, once. If that fails, show the message for the error plus **Try again**. Never retry in a loop. |
-| Track ends on its own (`ended` event) | Same as page visible again: one automatic restart, then **Try again**. |
+| Track ends on its own (`ended` event) | Same as page visible again: one automatic restart, then "The camera stopped unexpectedly" plus **Try again** and **Use a photo**. Keep this separate from the camera-busy message. |
 | Freeze | Keep the last frame on screen, then stop the tracks. Resume requests the camera again. |
 | Photo chosen | Stop the tracks and show the photo. A **Back to camera** button requests the camera again. |
 | Leave See (any route change) | Stop every track. |
 
-**WebGL unavailable:** show "This phone can't run the live view" and offer Photo, which uses the CPU path.
+**WebGL unavailable:** show "This phone can't run the live view" and offer **Use a photo**, which uses the CPU path. The image-level function takes `Uint8ClampedArray`, validates once, decodes with a 256-entry sRGB lookup table and prepares matrices once per setting. Test it against the per-pixel reference on all 384 vectors (within 1; zero exact). Cache the simulated still image so split-divider movement does not re-run the simulation. The CPU photo path is limited to 2 MP and a 4096 px edge. Static images also use CPU rendering if their graphics context is lost.
 
 ## 2. Color pipeline (exact)
 

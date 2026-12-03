@@ -127,6 +127,9 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
 .camera-message p:empty { display: none; }
 .camera-message button { margin: 0 0 12px; }
 .see-controls { width: 100%; max-width: 820px; max-height: 50vh; max-height: 50dvh; min-height: 0; margin: 0 auto; padding: 10px 20px max(12px, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+.source-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.source-controls button { flex: 1 1 auto; }
+.see-screen button:disabled { opacity: 0.6; cursor: default; }
 .see-controls fieldset { border: 0; padding: 0; margin: 0 0 10px; min-width: 0; }
 .see-controls legend { padding: 0; margin-bottom: 5px; font-size: 16px; font-weight: 600; }
 .segmented { display: flex; gap: 8px; }

@@ -4,6 +4,9 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-03 | Step 4 passed on both family Android phones: camera, all modes, lock/unlock, Stop/Start, Home/back, landscape, full screen and Android Back | Shawn |
+| 2026-12-03 | Freeze retains the last unprocessed frame before releasing tracks; frozen controls remain active; photos use local EXIF-aware decoding, 2 MP/texture limits, and an image-level CPU fallback | Shawn, following Rafaela's PR #4 note |
+| 2026-12-03 | Distinguish unexpected camera stops from camera-busy errors; add the app favicon | Shawn |
 | 2026-12-02 | Portrait fills width; landscape fits the whole frame; full screen on See. | Shawn |
 | 2026-12-02 | Hold replaced by an Original option (Shawn). Original stays on until Split or Full is selected and shows "Original · no simulation"; controls disable text selection and touch callouts | Shawn |
 | 2026-12-02 | Keep the preview visible while controls scroll independently; fill portrait width without distortion and contain split labels | Luciela, following Shawn's phone feedback |

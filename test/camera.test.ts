@@ -96,7 +96,7 @@ describe('camera lifecycle and ownership', () => {
     expect(s.state()).toEqual({ kind: 'live' });
     s.streams[1].end(); await flush();
     expect(s.request).toHaveBeenCalledTimes(2);
-    expect(s.state()).toEqual({ kind: 'error', error: 'busy' });
+    expect(s.state()).toEqual({ kind: 'error', error: 'ended' });
     await s.controller.start(); s.streams[2].end(); await flush();
     expect(s.request).toHaveBeenCalledTimes(4); s.controller.dispose();
   });
