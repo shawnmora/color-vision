@@ -182,3 +182,7 @@ h1 { margin: 0 0 24px; font-family: Georgia, 'Times New Roman', serif; font-weig
   .check-controls { align-items: stretch; }
   .check-controls label, .check-controls button { width: 100%; }
 }
+/* A denied clipboard still leaves a selectable link; buttons keep their touch protection. */
+.manual-link { display: grid; gap: .4rem; overflow-wrap: anywhere; }
+.manual-link input { width: 100%; min-width: 0; padding: .6rem; font: inherit; user-select: text; -webkit-touch-callout: default; }
+.manual-link[hidden] { display: none; }

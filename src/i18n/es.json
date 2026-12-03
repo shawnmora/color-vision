@@ -116,5 +116,14 @@
   "seePhotoDecodeError": "No se ha podido abrir esta imagen. Prueba con un JPEG o PNG. Es posible que este navegador no admita el formato, como HEIC.",
   "seeFreezeError": "No se ha podido congelar la imagen. Vuelve a intentarlo.",
   "seePhotoPrivacy": "Las fotos se quedan en este dispositivo.",
-  "cameraUnexpected": "La cámara se ha detenido inesperadamente."
+  "cameraUnexpected": "La cámara se ha detenido inesperadamente.",
+  "shareView": "Compartir esta vista",
+  "shareText": "Mira cómo pueden verse los colores con visión de color {type}. Es una aproximación.",
+  "shareProtan": "protán",
+  "shareDeutan": "deután",
+  "shareTritan": "tritán",
+  "shareCopied": "Enlace copiado",
+  "shareManual": "Copia el enlace de abajo para compartir esta vista.",
+  "shareLink": "Enlace a esta vista",
+  "shareNewer": "Este enlace se creó con una versión más reciente. Se muestra la vista predeterminada."
 }

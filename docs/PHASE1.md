@@ -125,14 +125,14 @@ Unknown fields are ignored. If a field appears twice, the first one counts.
 
 ### Which settings win
 
-1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position.
+1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position. The device's saved comparison mode is retained; an unsupported version opens all defaults.
 2. **A link doesn't overwrite this device's saved settings.** They're saved again only when the person changes a control on See.
 3. **No link:** use this device's saved settings, or the defaults if there are none or storage is blocked.
 4. After a link is applied, remove the query from the address bar (`history.replaceState` to `#/see`), so reloading doesn't reapply it over later changes.
 
 ### Wording
 
-- Button: **Share simulation settings**
+- Button: **Share this view** (Shawn).
 - Shared text, with the link after it: "See how colors can look with [type] color vision. This is an approximation." `[type]` comes from the translation files (e.g. "deutan").
 - No medical words in shared text: no "diagnosis", "test", "severity" or "my son".
 - Web Share API when the browser has it. Otherwise copy the link and show "Link copied".

@@ -4,6 +4,9 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-03 | Step 5 (Freeze and Photo) passed on both family Android phones | Shawn |
+| 2026-12-03 | Share this view sends only version, type and strength in the fragment, with translated approximation wording. Incoming links override type/strength without saving; comparison mode remains device-local. Clear the consumed query with replaceState | Shawn; compare-mode interpretation by Luciela |
+| 2026-12-03 | Save type, strength and comparison mode only after a control changes; blocked storage must not interrupt use. Coalesce CPU control renders with requestAnimationFrame; hide Back to camera without live rendering and show each decode failure once | Shawn, following Rafaela's PR #10 review |
 | 2026-12-03 | Step 4 passed on both family Android phones: camera, all modes, lock/unlock, Stop/Start, Home/back, landscape, full screen and Android Back | Shawn |
 | 2026-12-03 | Freeze retains the last unprocessed frame before releasing tracks; frozen controls remain active; photos use local EXIF-aware decoding, 2 MP/texture limits, and an image-level CPU fallback | Shawn, following Rafaela's PR #4 note |
 | 2026-12-03 | Distinguish unexpected camera stops from camera-busy errors; add the app favicon | Shawn |

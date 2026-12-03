@@ -56,9 +56,9 @@ Full screen is requested only by button, using the standard API, with labels in 
 
 Shawn reported Step 4 passing on **both family Android phones**: camera, all comparison modes, lock/unlock, Stop/Start, Home and back, landscape, full screen and Android Back. These are physical-phone results, separate from the desktop simulations above. Phone models and new numerical FPS measurements were not supplied in this report.
 
-## Step 5 — pending on physical phones
+## Step 5 - accepted on both Android phones
 
-Freeze and photo acceptance will be recorded after this implementation is reviewed and tested on the phones.
+2026-12-03: Shawn reported **Step 5 (Freeze and Photo) passed on both family Android phones**. This records physical-phone acceptance separately from the desktop checks below. Phone models and individual edge-case measurements were not supplied; the detailed checklist remains available for targeted regression checks.
 
 ## Step 5 implementation verification
 

@@ -5,8 +5,10 @@ import { ColorRenderer } from '../gl/renderer.ts';
 import { dictionaries, type Language, type TranslationKey } from '../i18n/i18n.ts';
 import { decodePhoto, CPU_MAX_DIMENSION, type StillImage } from '../photo/decode.ts';
 import { CpuImageRenderer } from '../photo/cpu-renderer.ts';
+import { frameTask } from '../photo/frame-task.ts';
+import { applyInitialView, readSettings, saveSettings, type CompareMode } from '../settings/view.ts';
+import { sharePayload, shareView } from '../settings/share.ts';
 
-type Mode = 'split' | 'full' | 'original';
 const errorKeys: Record<CameraError, TranslationKey> = {
   denied: 'cameraDenied', missing: 'cameraMissing', busy: 'cameraBusy', security: 'cameraSecurity',
   unsupported: 'cameraUnsupported', playback: 'cameraPlayback', other: 'cameraOther',
@@ -48,8 +50,14 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
           <button id="freeze-toggle" type="button" data-i18n="seeFreeze" disabled></button>
           <button id="photo-choose" type="button" data-i18n="seeUsePhoto"></button>
           <button id="camera-back" type="button" data-i18n="seeBackCamera" hidden></button>
+          <button id="share-view" type="button" data-i18n="shareView"></button>
           <input id="photo-file" type="file" accept="image/*" hidden />
         </div>
+        <p id="share-note" class="control-hint" role="status" aria-live="polite" hidden></p>
+        <label id="share-manual" class="manual-link" hidden><span data-i18n="shareLink"></span>
+          <input id="share-url" type="text" readonly />
+        </label>
+        <p id="link-note" class="control-hint" role="status" hidden></p>
         <p id="source-note" class="control-hint" role="status" aria-live="polite" hidden></p>
         <p class="control-hint" data-i18n="seePhotoPrivacy"></p>
         <fieldset class="mode-controls"><legend data-i18n="seeCompare"></legend>
@@ -97,9 +105,11 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   const events = new AbortController();
   const signal = events.signal;
   let language = initialLanguage;
-  let type: CvdType = 'deutan';
-  let strength = 1;
-  let mode: Mode = 'split';
+  const initial = applyInitialView(location.hash, readSettings());
+  let type: CvdType = initial.settings.type;
+  let strength = initial.settings.strength / 100;
+  let mode: CompareMode = initial.settings.mode;
+  strengthInput.value = String(initial.settings.strength);
   let split = 0.5;
   let disposed = false;
   let hasFrame = false;
@@ -118,6 +128,42 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let photoAttempt = false;
   let photoGeneration = 0;
   let notice: TranslationKey | undefined;
+  let liveRenderingAvailable = false;
+  let sharing = false;
+  let shareNotice: TranslationKey | undefined;
+  const queuedDraw = frameTask(() => { if (!disposed) redraw(); });
+
+  function drawControls(): void {
+    if (cpu && still) queuedDraw.request();
+    else redraw();
+  }
+
+  function changedSettings(): void {
+    saveSettings({ type, strength: Math.round(strength * 100), mode });
+    shareNotice = undefined;
+    get('share-manual').hidden = true;
+    update();
+    drawControls();
+  }
+
+  async function shareCurrentView(): Promise<void> {
+    if (sharing) return;
+    sharing = true;
+    shareNotice = undefined;
+    get('share-manual').hidden = true;
+    const data = sharePayload(location.href, { type, strength: Math.round(strength * 100), mode }, language);
+    update();
+    const result = await shareView(data, {
+      share: typeof navigator.share === 'function' ? value => navigator.share(value) : undefined,
+      copy: url => navigator.clipboard.writeText(url),
+    });
+    if (disposed) return;
+    sharing = false;
+    shareNotice = result === 'copied' ? 'shareCopied' : result === 'manual' ? 'shareManual' : undefined;
+    get('share-manual').hidden = result !== 'manual';
+    if (result === 'manual') get<HTMLInputElement>('share-url').value = data.url!;
+    update();
+  }
 
   function replaceCanvas(): void {
     const replacement = canvas.cloneNode() as HTMLCanvasElement;
@@ -218,6 +264,11 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     layoutImage();
     updateFullscreen();
     const d = dictionaries[language];
+    get<HTMLButtonElement>('share-view').disabled = sharing;
+    get('share-note').hidden = !shareNotice;
+    get('share-note').textContent = shareNotice ? d[shareNotice] : '';
+    get('link-note').hidden = !initial.newer;
+    get('link-note').textContent = initial.newer ? d.shareNewer : '';
     const viewStatus = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
       d[type === 'protan' ? 'testProtan' : type === 'deutan' ? 'testDeutan' : 'testTritan'] +
       ' · ' + d.seeStrengthShort + ' ' + Math.round(strength * 100) + '%';
@@ -230,9 +281,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     freezeButton.hidden = sourceKind === 'photo';
     freezeButton.disabled = photoLoading || (sourceKind !== 'frozen' &&
       (state.kind !== 'live' || !hasFrame || contextLost || !renderer));
-    get('camera-back').hidden = !photoAttempt && sourceKind !== 'photo';
+    get('camera-back').hidden = !liveRenderingAvailable || (!photoAttempt && sourceKind !== 'photo');
     photoInput.setAttribute('aria-label', d.seeUsePhoto);
-    const note = notice ?? (photoLoading ? 'seePhotoLoading' : undefined);
+    const note = still ? notice ?? (photoLoading ? 'seePhotoLoading' : undefined) :
+      notice === 'seePhotoDecodeError' ? undefined : notice;
     get('source-note').hidden = !note;
     get('source-note').textContent = note ? d[note] : '';
     const message = get('camera-message');
@@ -338,8 +390,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         } else if (context === 'error') failedGraphics();
         else update(); // A restored live texture is supplied by the next source frame.
       });
+      liveRenderingAvailable = true;
       return true;
     } catch {
+      liveRenderingAvailable = false;
       graphicsError = 'cameraWebGl';
       update();
       return false;
@@ -347,6 +401,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }
 
   function startCamera(): void {
+    queuedDraw.cancel();
     photoGeneration++;
     photoLoading = false;
     photoAttempt = false;
@@ -378,6 +433,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     const file = photoInput.files?.[0];
     photoInput.value = ''; // Selecting the same file again must still fire change.
     if (!file) return;
+    queuedDraw.cancel();
     const active = ++photoGeneration;
     photoLoading = true;
     photoAttempt = true;
@@ -418,6 +474,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     get(id).addEventListener('click', () => photoInput.click(), { signal });
   }
   photoInput.addEventListener('change', () => { void selectPhoto(); }, { signal });
+  get('share-view').addEventListener('click', () => { void shareCurrentView(); }, { signal });
+  get<HTMLInputElement>('share-url').addEventListener('click', event => {
+    (event.currentTarget as HTMLInputElement).select();
+  }, { signal });
   fullscreenButton.addEventListener('click', () => { void toggleFullscreen(); }, { signal });
   document.addEventListener('fullscreenchange', () => {
     if (disposed) return;
@@ -429,26 +489,32 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }, { signal });
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-type]')) {
     button.addEventListener('click', () => {
-      if (CVD_TYPES.includes(button.dataset.type as CvdType)) type = button.dataset.type as CvdType;
-      update(); redraw();
+      const next = button.dataset.type as CvdType;
+      if (!CVD_TYPES.includes(next) || next === type) return;
+      type = next;
+      changedSettings();
     }, { signal });
   }
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-mode]')) {
     button.addEventListener('click', () => {
-      mode = button.dataset.mode as Mode;
-      update(); redraw();
+      const next = button.dataset.mode as CompareMode;
+      if (next === mode) return;
+      mode = next;
+      changedSettings();
     }, { signal });
   }
   strengthInput.addEventListener('input', () => {
-    strength = Number(strengthInput.value) / 100;
-    update(); redraw();
+    const next = Number(strengthInput.value) / 100;
+    if (next === strength) return;
+    strength = next;
+    changedSettings();
   }, { signal });
 
   let dragging: number | undefined;
   function moveDivider(event: PointerEvent): void {
     const bounds = image.getBoundingClientRect();
     split = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
-    update(); redraw();
+    update(); drawControls();
   }
   divider.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;
@@ -468,7 +534,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     event.preventDefault();
     split = event.key === 'Home' ? 0 : event.key === 'End' ? 1 :
       Math.max(0, Math.min(1, split + (event.key === 'ArrowLeft' ? -0.05 : 0.05)));
-    update(); redraw();
+    update(); drawControls();
   }, { signal });
 
   const observer = new ResizeObserver(update);
@@ -487,6 +553,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     setLanguage(next: Language) { language = next; update(); },
     dispose() {
       disposed = true;
+      queuedDraw.cancel();
       photoGeneration++;
       if (document.fullscreenElement === screen) void document.exitFullscreen().catch(() => {});
       events.abort();
