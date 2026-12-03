@@ -41,7 +41,11 @@ export function resolveView(hash: string, saved: ViewSettings) {
   const numeric = rawStrength?.trim() ? Number(rawStrength) : NaN;
   const strength = Number.isFinite(numeric) ? Math.round(Math.max(0, Math.min(100, numeric)) / 10) * 10 : 100;
   const type = fields.get('t');
-  return { settings: { ...saved, type: validType(type) ? type : 'deutan', strength }, linked: true, newer: false };
+  // A recipient who last chose Original must still see the linked simulation.
+  // This is visit state only; applying a link never writes the saved preference.
+  const mode = saved.mode === 'original' ? 'split' : saved.mode;
+  const settings: ViewSettings = { ...saved, type: validType(type) ? type : 'deutan', strength, mode };
+  return { settings, linked: true, newer: false };
 }
 
 export function applyInitialView(hash: string, saved: ViewSettings,

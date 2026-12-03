@@ -125,10 +125,11 @@ Unknown fields are ignored. If a field appears twice, the first one counts.
 
 ### Which settings win
 
-1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position. The device's saved comparison mode is retained; an unsupported version opens all defaults.
+1. **A valid share link wins.** Opening a link applies its simulation type and strength, whatever this device last used. It does not share the photo, frozen frame, comparison mode or divider position. If the device's saved comparison mode is Original, use Split for this visit so the recipient sees the simulation, without changing saved settings. Saved Split or Full is retained; an unsupported version opens all defaults.
 2. **A link doesn't overwrite this device's saved settings.** They're saved again only when the person changes a control on See.
 3. **No link:** use this device's saved settings, or the defaults if there are none or storage is blocked.
 4. After a link is applied, remove the query from the address bar (`history.replaceState` to `#/see`), so reloading doesn't reapply it over later changes.
+5. Clear the newer-version note after the first simulation-control change, including moving the divider.
 
 ### Wording
 

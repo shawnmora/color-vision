@@ -7,16 +7,26 @@ const saved: ViewSettings = { type: 'tritan', strength: 30, mode: 'original' };
 afterEach(() => vi.unstubAllGlobals());
 
 describe('T3: fragment format, parsing and precedence', () => {
-  it('uses saved settings when no link is present, otherwise overrides only type/strength', () => {
+  it('uses saved settings when no link is present, otherwise shows the linked simulation', () => {
     expect(resolveView('#/see', saved)).toEqual({ settings: saved, linked: false, newer: false });
     expect(resolveView('#/see', readSettings(() => null)).settings).toEqual(DEFAULT_VIEW);
     expect(resolveView('#/see?v=1&t=protan&s=50', saved)).toEqual({
-      settings: { type: 'protan', strength: 50, mode: 'original' }, linked: true, newer: false,
+      settings: { type: 'protan', strength: 50, mode: 'split' }, linked: true, newer: false,
     });
     expect(saved).toEqual({ type: 'tritan', strength: 30, mode: 'original' });
   });
+  it.each(['split', 'full', 'original'] as const)('opens a valid link from saved %s without changing that preference', mode => {
+    const preference: ViewSettings = { ...saved, mode };
+    const write = vi.fn();
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify(preference), setItem: write });
+    const result = applyInitialView('#/see?v=1&t=deutan&s=80', readSettings(), vi.fn());
+    expect(result.settings).toEqual({ type: 'deutan', strength: 80, mode: mode === 'original' ? 'split' : mode });
+    expect(write).not.toHaveBeenCalled();
+    expect(readSettings()).toEqual(preference);
+    expect(applyInitialView('#/see', readSettings(), vi.fn()).settings).toEqual(preference);
+  });
   it('treats a missing version as 1', () => {
-    expect(resolveView('#/see?t=protan&s=40', saved).settings).toEqual({ type: 'protan', strength: 40, mode: 'original' });
+    expect(resolveView('#/see?t=protan&s=40', saved).settings).toEqual({ type: 'protan', strength: 40, mode: 'split' });
   });
   it.each(['2', '999', '0', '-1', '1.5', 'oops', '', 'NaN', 'Infinity'])('rejects unknown version %s with all defaults and a notice', version => {
     expect(resolveView('#/see?v=' + version + '&t=protan&s=20', saved)).toEqual({ settings: DEFAULT_VIEW, linked: true, newer: true });
@@ -32,17 +42,17 @@ describe('T3: fragment format, parsing and precedence', () => {
     expect(resolveView('#/see?t=' + type, saved).settings.type).toBe('deutan');
   });
   it('takes the first duplicate, including invalid first values', () => {
-    expect(resolveView('#/see?v=1&v=2&t=protan&t=tritan&s=53&s=90', saved).settings).toEqual({ type: 'protan', strength: 50, mode: 'original' });
-    expect(resolveView('#/see?t=bad&t=protan&s=bad&s=20', saved).settings).toEqual({ ...saved, type: 'deutan', strength: 100 });
+    expect(resolveView('#/see?v=1&v=2&t=protan&t=tritan&s=53&s=90', saved).settings).toEqual({ type: 'protan', strength: 50, mode: 'split' });
+    expect(resolveView('#/see?t=bad&t=protan&s=bad&s=20', saved).settings).toEqual({ ...saved, type: 'deutan', strength: 100, mode: 'split' });
     expect(resolveView('#/see?v=2&v=1', saved).newer).toBe(true);
   });
   it('ignores unknown fields and never imports photo, language, names or compare mode', () => {
     expect(resolveView('#/see?t=protan&s=20&photo=private&name=Shawn&lang=ca&mode=full&x=3', saved).settings)
-      .toEqual({ type: 'protan', strength: 20, mode: 'original' });
+      .toEqual({ type: 'protan', strength: 20, mode: 'split' });
   });
   it('defaults missing fields in empty and unknown-only queries', () => {
     for (const hash of ['#/see?', '#/see?unknown=value']) {
-      expect(resolveView(hash, saved)).toEqual({ settings: { ...saved, type: 'deutan', strength: 100 }, linked: true, newer: false });
+      expect(resolveView(hash, saved)).toEqual({ settings: { ...saved, type: 'deutan', strength: 100, mode: 'split' }, linked: true, newer: false });
     }
   });
   it('removes a consumed query with replaceState without saving; reload restores saved settings', () => {
@@ -50,7 +60,7 @@ describe('T3: fragment format, parsing and precedence', () => {
     vi.stubGlobal('localStorage', { getItem: vi.fn(() => JSON.stringify(saved)), setItem: write });
     vi.stubGlobal('history', { state: { existing: true }, replaceState });
     const result = applyInitialView('#/see?t=protan&s=50', readSettings());
-    expect(result.settings.type).toBe('protan');
+    expect(result.settings).toEqual({ type: 'protan', strength: 50, mode: 'split' });
     expect(replaceState).toHaveBeenCalledExactlyOnceWith({ existing: true }, '', '#/see');
     expect(write).not.toHaveBeenCalled();
     expect(applyInitialView('#/see', readSettings()).settings).toEqual(saved);
@@ -70,7 +80,7 @@ describe('T3: fragment format, parsing and precedence', () => {
         const url = shareUrl('https://example.test/color-vision/?name=private&lang=ca#/photo?image=private', settings);
         expect(url).toBe(`https://example.test/color-vision/#/see?v=1&t=${type}&s=${strength}`);
         expect(new URL(url).search).toBe('');
-        expect(resolveView(new URL(url).hash, saved).settings).toEqual({ ...settings, mode: 'original' });
+        expect(resolveView(new URL(url).hash, saved).settings).toEqual({ ...settings, mode: 'split' });
       });
     }
   }

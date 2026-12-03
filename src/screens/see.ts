@@ -106,6 +106,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   const signal = events.signal;
   let language = initialLanguage;
   const initial = applyInitialView(location.hash, readSettings());
+  let showNewerNote = initial.newer;
   let type: CvdType = initial.settings.type;
   let strength = initial.settings.strength / 100;
   let mode: CompareMode = initial.settings.mode;
@@ -139,6 +140,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }
 
   function changedSettings(): void {
+    showNewerNote = false;
     saveSettings({ type, strength: Math.round(strength * 100), mode });
     shareNotice = undefined;
     get('share-manual').hidden = true;
@@ -267,8 +269,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     get<HTMLButtonElement>('share-view').disabled = sharing;
     get('share-note').hidden = !shareNotice;
     get('share-note').textContent = shareNotice ? d[shareNotice] : '';
-    get('link-note').hidden = !initial.newer;
-    get('link-note').textContent = initial.newer ? d.shareNewer : '';
+    get('link-note').hidden = !showNewerNote;
+    get('link-note').textContent = showNewerNote ? d.shareNewer : '';
     const viewStatus = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
       d[type === 'protan' ? 'testProtan' : type === 'deutan' ? 'testDeutan' : 'testTritan'] +
       ' · ' + d.seeStrengthShort + ' ' + Math.round(strength * 100) + '%';
@@ -513,7 +515,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let dragging: number | undefined;
   function moveDivider(event: PointerEvent): void {
     const bounds = image.getBoundingClientRect();
-    split = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    const next = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+    if (next === split) return;
+    split = next;
+    showNewerNote = false;
     update(); drawControls();
   }
   divider.addEventListener('pointerdown', (event) => {
@@ -532,8 +537,11 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   divider.addEventListener('keydown', (event) => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    split = event.key === 'Home' ? 0 : event.key === 'End' ? 1 :
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 :
       Math.max(0, Math.min(1, split + (event.key === 'ArrowLeft' ? -0.05 : 0.05)));
+    if (next === split) return;
+    split = next;
+    showNewerNote = false;
     update(); drawControls();
   }, { signal });
 

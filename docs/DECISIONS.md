@@ -4,6 +4,7 @@ Newest first. Each line: date · decision · who decided.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-03 | Valid links use Split for this visit when the saved mode is Original, leaving saved settings unchanged; saved Split/Full stay as chosen. Clear the newer-version note after the first simulation-control change | Shawn, following Rafaela's PR #11 review |
 | 2026-12-03 | Step 5 (Freeze and Photo) passed on both family Android phones | Shawn |
 | 2026-12-03 | Share this view sends only version, type and strength in the fragment, with translated approximation wording. Incoming links override type/strength without saving; comparison mode remains device-local. Clear the consumed query with replaceState | Shawn; compare-mode interpretation by Luciela |
 | 2026-12-03 | Save type, strength and comparison mode only after a control changes; blocked storage must not interrupt use. Coalesce CPU control renders with requestAnimationFrame; hide Back to camera without live rendering and show each decode failure once | Shawn, following Rafaela's PR #10 review |
