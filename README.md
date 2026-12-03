@@ -8,7 +8,7 @@ A free web app that shows how people with color vision deficiency (CVD, daltonis
 
 ## Status
 
-The app provides a landing page, live camera simulator and developer renderer check in Spanish, Catalan and English. Freeze, photos, sharing and guides remain in later steps. Phase 1 is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
+The app provides a landing page, live camera simulator and developer renderer check in Spanish, Catalan and English. Freeze and local photos, including a CPU fallback, are implemented. Sharing and guides remain in later steps. Phase 1 is specified in [docs/PHASE1.md](docs/PHASE1.md). Overview in [docs/SPEC.md](docs/SPEC.md), decisions in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Principles
 
@@ -55,7 +55,7 @@ Open `/color-vision/#/test` to compare the CPU reference and WebGL output on the
 
 The preview shows the same 16 colors through CPU and GPU paths. Its frame counter counts actual draws at 1280×720, pauses while hidden, and does not claim camera performance. The page labels unavailable WebGL, precision fallback and context loss; a restored context rebuilds resources and repeats the checks.
 
-Shawn reported T2 passing on both family Android phones in Chrome: 384/384, maximum difference 1, highp. See [device checks](docs/DEVICE-TESTS.md). The image-level CPU optimizations in Rafaela's PR #4 review remain for the later photo feature; the per-pixel CPU API remains the reference.
+Shawn reported T2 passing on both family Android phones in Chrome: 384/384, maximum difference 1, highp. See [device checks](docs/DEVICE-TESTS.md). The image-level CPU path requested in Rafaela's PR #4 review is implemented for static images in step 5; the per-pixel CPU API remains the reference.
 
 The card also compares a paused synthetic video frame uploaded through `HTMLVideoElement` against the same decoded frame uploaded as RGBA bytes, for all three types at strengths 0, 0.53 and 1. This uses canvas capture, never camera permission. Unsupported capture/playback is explicitly **unverified**, not a pass. Browser color conversion is disabled on WebGL uploads. The numerical 384-case result remains separately visible.
 
@@ -63,10 +63,20 @@ The card also compares a paused synthetic video frame uploaded through `HTMLVide
 
 Open `/color-vision/#/see` over HTTPS (or localhost during development). Defaults are Deutan, strength 100%, Split. Type buttons, a strength slider and Split / Full / Original work on the live video. Drag the divider or use its Left/Right/Home/End keys. Original stays unprocessed until Split or Full is selected and shows "Original · no simulation" instead of type/strength. Returning to Split or Full preserves those settings. There is no hold gesture. The preview stays visible while controls scroll independently; portrait video fills the width, with centred vertical cropping when needed, without stretching. Landscape contains the whole frame with no crop; the one-row toolbar and narrower side panel leave more room for the picture. Type subtitles are hidden in landscape. Split labels and the divider stay inside the actual image and controls disable text selection/touch callouts. **Stop camera** releases the camera; **Start camera** requests it again.
 
-`src/camera/controller.ts` owns every stream, stops all tracks on route exit/backgrounding, handles late permission responses safely, resumes once on return, and allows one automatic restart after an unexpected track end. Permission denial never triggers automatic retries. Camera and graphics errors have explicit retry messages in all three languages. Freeze/photo recovery is intentionally completed in step 5; this intermediate version says photos are coming next, rather than offering an inactive Photo button.
+`src/camera/controller.ts` owns every stream, stops all tracks on route exit/backgrounding, handles late permission responses safely, resumes once on return, and allows one automatic restart after an unexpected track end. Permission denial never triggers automatic retries. Camera and graphics errors have explicit retry messages in all three languages. Camera errors now offer **Use a photo**, including when camera access is denied, no camera is found, or WebGL is unavailable.
 
 Video frames go directly to `texImage2D`: no CPU frame copies or retained camera images. On context restoration the next video frame repopulates the texture. Rendering preserves aspect ratio and caps the longest output edge at 1280 without upscaling smaller sources. Camera constraints are ideal, so inspect the actual resolution before claiming 720p performance.
 
 Expand **Camera details** on See for distinct camera frames processed per second, source resolution and output resolution. This uses `requestVideoFrameCallback` where available; the fallback deduplicates decoded frame counts. If neither source-frame API is available, media time drives drawing but FPS is explicitly unavailable: an advancing clock cannot prove distinct frames. Control redraws never inflate the counter. Unlike the synthetic renderer preview, measurable source-frame FPS is appropriate for N1. Phone acceptance is still required: see [the device checklist](docs/DEVICE-TESTS.md).
 
 Use **Full screen** on See to hide browser chrome where the standard Fullscreen API is supported and enabled. The button changes to **Exit full screen**. Native Back/Escape updates the button and normal layout without changing simulation settings; leaving See exits the full screen it owns. Unsupported browsers hide the button; a rejected request leaves the camera usable and shows a retry message.
+
+## Freeze and Photo (work-plan step 5)
+
+**Freeze** captures the last uploaded, unprocessed camera texture before stopping every track. The status says **Frozen**; type, strength, Split / Full / Original remain usable. **Resume camera** makes a new camera request. Frozen and photo views do not restart the camera when returning from the background.
+
+**Use a photo** opens an `accept="image/*"` file input. `createImageBitmap` applies `imageOrientation: 'from-image'` before resizing to at most 2,000,000 pixels and the renderer's texture/viewport limit. Smaller images are not upscaled. Decode failures (including unsupported HEIC) have a translated message. **Back to camera** releases the image and requests the camera again. Original file blobs and decoded bitmaps are not retained; late decode results after navigation or a return to camera are discarded. No file or pixel data is uploaded or placed in browser storage.
+
+`src/color/image.ts` supplies the static-image CPU fallback: one validation, a 256-entry sRGB lookup table, and matrices prepared once per setting, including both tritan planes. The per-pixel API stays unchanged as the independent reference. The image API preserves alpha and input bytes, and exact zero strength. CPU rendering caches the simulated image; moving the divider only composites original and simulated canvases. Without WebGL, the image is limited to 2 MP and a 4096 px edge. Frozen/photos also fall back to CPU if their WebGL context is lost. Live camera processing still requires WebGL.
+
+Step 4 acceptance on both phones is recorded in [DEVICE-TESTS.md](docs/DEVICE-TESTS.md); Freeze and Photo still need phone acceptance after review and merge.

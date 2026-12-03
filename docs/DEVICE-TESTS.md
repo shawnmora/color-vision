@@ -59,3 +59,24 @@ Shawn reported Step 4 passing on **both family Android phones**: camera, all com
 ## Step 5 — pending on physical phones
 
 Freeze and photo acceptance will be recorded after this implementation is reviewed and tested on the phones.
+
+## Step 5 implementation verification
+
+- All **863 unit tests**, ESLint, TypeScript and the pinned Vite production build passed in CI. The optimized image CPU function matched the per-pixel API on all 384 vectors (observed maximum difference 0); zero strength is exact. Tests also cover mixed RGBA/alpha, invalid input, sizing, decoder orientation options, cancellation and bitmap cleanup. The original per-pixel T1 API and vectors are unchanged.
+- Desktop Chromium with synthetic 1280 × 720 video: Freeze preserved the last displayed simulated frame exactly (maximum pixel difference 0), stopped all tracks, and kept zero active tracks with no new requests after a hide/show cycle. Type, strength, Split / Full / Original remained usable; Resume made a new camera request. Frozen status remained explicit. Losing WebGL while frozen switched to the CPU backend with no camera restart.
+- A real file-input selection opened a synthetic JPEG with EXIF orientation 6. Separate decode checks covered all eight EXIF orientations: every result was 240 × 400, with red at the top and blue at the bottom. A portrait EXIF-6 fixture is committed at `test/fixtures/portrait-exif6.jpg` (encoded pixels are 400 × 240, display orientation is 240 × 400).
+- A 4000 × 3000 photo was reduced to **1632 × 1224** (1,997,568 pixels). With a simulated `MAX_TEXTURE_SIZE` of 512, it was reduced to **512 × 384**. Without WebGL, the complete 2 MP CPU output matched its reference exactly (maximum difference 0), and no camera request occurred.
+- Unsupported-format input showed the JPEG/PNG/HEIC explanation while preserving an existing good image. Camera-denied and unavailable-WebGL states offered Use a photo. Back to camera resumed a live camera when WebGL was available. Unexpected track termination had its own message, separate from camera busy.
+- Returning to camera or Home during a deliberately delayed decode discarded the late result and closed its bitmap; it could not replace the new view or reopen the camera. The favicon returned HTTP 200 in the local preview. The photo-view network check found zero off-origin requests and no unexpected console errors/warnings.
+- Review screenshots use synthetic camera/photo fixtures. No physical camera permission or personal photo was used during development verification. These browser results do not close the phone checklist below.
+
+## Step 5 phone checklist
+
+- [ ] Freeze in a moving scene: image stops and the camera indicator switches off. Check Frozen status, all types, strengths and Split / Full / Original.
+- [ ] Lock/unlock and switch apps while frozen: image and controls remain available; the camera stays off until Resume.
+- [ ] Resume requests the camera. Repeat Freeze/Resume and leave See while frozen.
+- [ ] Use a photo from the gallery: try a portrait camera photo and the EXIF fixture. Both appear upright. Check controls and portrait/landscape/full-screen layout.
+- [ ] Try a large photo; camera details/output dimensions stay within 2 MP and the device texture limit. Back to camera works.
+- [ ] Deny camera access and use a photo instead. Cancel a file choice and choose the same photo again.
+- [ ] An unsupported image shows the clear error. A previous valid image remains usable; a new valid image can still be selected.
+- [ ] Leave See or choose Back to camera while a large photo opens: no late photo replaces the new view, and no camera remains active off-screen.

@@ -48,7 +48,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
           <button id="freeze-toggle" type="button" data-i18n="seeFreeze" disabled></button>
           <button id="photo-choose" type="button" data-i18n="seeUsePhoto"></button>
           <button id="camera-back" type="button" data-i18n="seeBackCamera" hidden></button>
-          <input id="photo-file" type="file" accept="image/*" class="sr-only" tabindex="-1" />
+          <input id="photo-file" type="file" accept="image/*" hidden />
         </div>
         <p id="source-note" class="control-hint" role="status" aria-live="polite" hidden></p>
         <p class="control-hint" data-i18n="seePhotoPrivacy"></p>
@@ -331,7 +331,9 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         if (disposed) return;
         contextLost = context === 'lost';
         hasFrame = false;
-        if (context !== 'lost' && still) {
+        if (context === 'lost' && still) {
+          try { useCpu(); update(); } catch { failedGraphics(); }
+        } else if (context !== 'lost' && still) {
           try { presentStill(); } catch { failedGraphics(); }
         } else if (context === 'error') failedGraphics();
         else update(); // A restored live texture is supplied by the next source frame.
@@ -383,7 +385,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     controller.stop();
     update();
     try {
-      const decoded = await decodePhoto(file, renderer?.imageLimit ?? CPU_MAX_DIMENSION,
+      const maximum = renderer && !contextLost && renderer.imageLimit > 0 ? renderer.imageLimit : CPU_MAX_DIMENSION;
+      const decoded = await decodePhoto(file, maximum,
         () => disposed || active !== photoGeneration);
       if (!decoded || disposed || active !== photoGeneration) return;
       still = decoded;
@@ -472,10 +475,11 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   observer.observe(stage);
   video.addEventListener('resize', update, { signal });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) controller.hide(); else controller.show();
+    if (document.hidden) controller.hide();
+    else { controller.show(); if (still) { redraw(); update(); } }
   }, { signal });
   window.addEventListener('pagehide', () => controller.hide(), { signal });
-  window.addEventListener('pageshow', () => controller.show(), { signal });
+  window.addEventListener('pageshow', () => { controller.show(); if (still) { redraw(); update(); } }, { signal });
   update();
   if (initializeRenderer()) void controller.start();
 
