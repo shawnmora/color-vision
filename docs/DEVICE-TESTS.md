@@ -4,7 +4,7 @@
 
 2026-12-02, reported by Shawn after PR #5: both family Android phones, Chrome, **384/384**, maximum channel difference **1**, fragment precision **highp**. Exact phone models were not supplied. This is the typed-array renderer check, not a camera-performance measurement.
 
-## Step 4 — pending on physical phones
+## Step 4 — accepted on both Android phones
 
 After Rafaela's code review and Shawn's merge, open the deployed site in Chrome on each phone. Select **Open camera**. Camera access requires HTTPS. Do not treat a desktop or synthetic-video pass as phone acceptance.
 
@@ -46,8 +46,16 @@ Shawn's next Android screenshot showed that landscape needed to contain the whol
 
 A portrait source in landscape was also contained completely (141.19 × 251 px); rotating the viewport to 390 × 844 restored full-width portrait display (390 px), with vertical cropping and no stretching.
 
-Full screen is requested only by button, using the standard API, with labels in all three languages. A simulated unavailable API hid the button; simulated entry, native-exit events and leaving See updated state and released owned full screen without changing the route/settings unnecessarily. The embedded desktop browser rejected an actual native request with `TypeError: not granted`; the app showed its translated retry message and the camera remained usable. Native Chrome verification could not be completed because app access timed out. Native Android full-screen entry, Back-gesture exit and rotation therefore remain **unverified** here.
+Full screen is requested only by button, using the standard API, with labels in all three languages. A simulated unavailable API hid the button; simulated entry, native-exit events and leaving See updated state and released owned full screen without changing the route/settings unnecessarily. The embedded desktop browser rejected an actual native request with `TypeError: not granted`; the app showed its translated retry message and the camera remained usable. Native Chrome verification could not be completed because app access timed out. At the time of this desktop check, native Android full-screen entry, Back-gesture exit and rotation were unverified. Shawn's subsequent physical-phone acceptance below resolves those functional checks.
 
-- [ ] On Android, enter Full screen, rotate, and check that landscape still shows the whole camera frame.
-- [ ] Press the Android Back gesture/button: full screen exits, See remains usable with the same settings, and Full screen can be entered again.
+- [x] On Android, enter Full screen, rotate, and check that landscape still shows the whole camera frame. (Shawn, both phones)
+- [x] Press the Android Back gesture/button: full screen exits, See remains usable with the same settings, and Full screen can be entered again. (Shawn, both phones)
 - [ ] Exit using the app button; then enter again and use Home: full screen exits and camera tracks stop.
+
+## Step 4 phone acceptance — 2026-12-03
+
+Shawn reported Step 4 passing on **both family Android phones**: camera, all comparison modes, lock/unlock, Stop/Start, Home and back, landscape, full screen and Android Back. These are physical-phone results, separate from the desktop simulations above. Phone models and new numerical FPS measurements were not supplied in this report.
+
+## Step 5 — pending on physical phones
+
+Freeze and photo acceptance will be recorded after this implementation is reviewed and tested on the phones.

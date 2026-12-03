@@ -3,11 +3,14 @@ import { FrameRateMeter, watchVideoFrames } from '../camera/frames.ts';
 import { CVD_TYPES, type CvdType } from '../color/cvd.ts';
 import { ColorRenderer } from '../gl/renderer.ts';
 import { dictionaries, type Language, type TranslationKey } from '../i18n/i18n.ts';
+import { decodePhoto, CPU_MAX_DIMENSION, type StillImage } from '../photo/decode.ts';
+import { CpuImageRenderer } from '../photo/cpu-renderer.ts';
 
 type Mode = 'split' | 'full' | 'original';
 const errorKeys: Record<CameraError, TranslationKey> = {
   denied: 'cameraDenied', missing: 'cameraMissing', busy: 'cameraBusy', security: 'cameraSecurity',
   unsupported: 'cameraUnsupported', playback: 'cameraPlayback', other: 'cameraOther',
+  ended: 'cameraUnexpected',
 };
 
 export function mountSee(root: HTMLElement, initialLanguage: Language) {
@@ -35,12 +38,20 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
           <p id="camera-state"></p>
           <p id="camera-hint"></p>
           <button id="camera-retry" type="button" data-i18n="cameraRetry" hidden></button>
-          <p id="camera-photo-note" data-i18n="cameraPhotoNext" hidden></p>
+          <button id="camera-photo" type="button" data-i18n="seeUsePhoto" hidden></button>
         </div>
       </div>
       <video id="camera-video" class="source-video" autoplay muted playsinline aria-hidden="true"></video>
       <div class="see-controls">
         <p id="fullscreen-note" class="control-hint" role="status" aria-live="polite" hidden></p>
+        <div class="source-controls">
+          <button id="freeze-toggle" type="button" data-i18n="seeFreeze" disabled></button>
+          <button id="photo-choose" type="button" data-i18n="seeUsePhoto"></button>
+          <button id="camera-back" type="button" data-i18n="seeBackCamera" hidden></button>
+          <input id="photo-file" type="file" accept="image/*" class="sr-only" tabindex="-1" />
+        </div>
+        <p id="source-note" class="control-hint" role="status" aria-live="polite" hidden></p>
+        <p class="control-hint" data-i18n="seePhotoPrivacy"></p>
         <fieldset class="mode-controls"><legend data-i18n="seeCompare"></legend>
           <div class="segmented">
             <button type="button" data-mode="split" data-i18n="seeSplit" aria-pressed="true"></button>
@@ -81,6 +92,8 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   const strengthInput = get<HTMLInputElement>('see-strength');
   const toggle = get<HTMLButtonElement>('camera-toggle');
   const fullscreenButton = get<HTMLButtonElement>('see-fullscreen');
+  const freezeButton = get<HTMLButtonElement>('freeze-toggle');
+  const photoInput = get<HTMLInputElement>('photo-file');
   const events = new AbortController();
   const signal = events.signal;
   let language = initialLanguage;
@@ -98,14 +111,29 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   let fpsTimer: ReturnType<typeof setInterval> | undefined;
   let fullscreenPending = false;
   let fullscreenFailed = false;
+  let sourceKind: 'camera' | 'frozen' | 'photo' = 'camera';
+  let still: StillImage | undefined;
+  let cpu: CpuImageRenderer | undefined;
+  let photoLoading = false;
+  let photoAttempt = false;
+  let photoGeneration = 0;
+  let notice: TranslationKey | undefined;
+
+  function replaceCanvas(): void {
+    const replacement = canvas.cloneNode() as HTMLCanvasElement;
+    canvas.replaceWith(replacement);
+    canvas = replacement;
+  }
 
   function layoutImage(): void {
     const width = stage.clientWidth, height = stage.clientHeight;
     let frameWidth = width, frameHeight = height;
-    if (matchMedia('(orientation: landscape)').matches && video.videoWidth && video.videoHeight) {
-      const scale = Math.min(width / video.videoWidth, height / video.videoHeight);
-      frameWidth = video.videoWidth * scale;
-      frameHeight = video.videoHeight * scale;
+    const sourceWidth = still?.width ?? video.videoWidth;
+    const sourceHeight = still?.height ?? video.videoHeight;
+    if (matchMedia('(orientation: landscape)').matches && sourceWidth && sourceHeight) {
+      const scale = Math.min(width / sourceWidth, height / sourceHeight);
+      frameWidth = sourceWidth * scale;
+      frameHeight = sourceHeight * scale;
     }
     // The overlay and shader share this box, excluding any contain letterboxing.
     image.style.width = frameWidth + 'px';
@@ -143,27 +171,74 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }
 
   function redraw(): boolean {
-    if (!hasFrame || !renderer || contextLost) return false;
+    if (!hasFrame || contextLost) return false;
     try {
-      renderer.render({ type, strength: mode === 'original' ? 0 : strength, split: mode === 'split' ? split : 0 });
+      const appliedStrength = mode === 'original' ? 0 : strength;
+      const appliedSplit = mode === 'split' ? split : 0;
+      if (cpu && still) cpu.render(type, appliedStrength, appliedSplit);
+      else if (renderer) renderer.render({ type, strength: appliedStrength, split: appliedSplit });
+      else return false;
       return true;
-    } catch { failedGraphics(); return false; }
+    } catch {
+      if (still && !cpu) {
+        try { useCpu(); return true; } catch { /* Show the graphics error below. */ }
+      }
+      failedGraphics(); return false;
+    }
+  }
+
+  function useCpu(): void {
+    if (!still) throw new Error('No still image.');
+    renderer?.dispose(); renderer = undefined;
+    cpu?.dispose(); cpu = undefined;
+    replaceCanvas();
+    cpu = new CpuImageRenderer(canvas);
+    cpu.setImage(still);
+    contextLost = false;
+    graphicsError = undefined;
+    hasFrame = true;
+    cpu.render(type, mode === 'original' ? 0 : strength, mode === 'split' ? split : 0);
+  }
+
+  function presentStill(): void {
+    if (!still) return;
+    if (renderer && !contextLost) {
+      try {
+        renderer.resize(still.width, still.height);
+        renderer.uploadPixels(still.pixels, still.width, still.height);
+        hasFrame = true;
+        redraw();
+      } catch { useCpu(); }
+    } else useCpu();
+    get('camera-output').textContent = still.width + ' × ' + still.height;
+    update();
   }
 
   function update(): void {
     layoutImage();
     updateFullscreen();
     const d = dictionaries[language];
-    get('see-status').textContent = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
+    const viewStatus = mode === 'original' ? d.seeOriginalStatus : d.seeApproximation + ' · ' +
       d[type === 'protan' ? 'testProtan' : type === 'deutan' ? 'testDeutan' : 'testTritan'] +
       ' · ' + d.seeStrengthShort + ' ' + Math.round(strength * 100) + '%';
+    const sourceLabel = photoLoading && !still ? d.seePhotoLoading : sourceKind === 'frozen' ? d.seeFrozen : sourceKind === 'photo' ? d.seePhoto : '';
+    get('see-status').textContent = (sourceLabel ? sourceLabel + ' · ' : '') + viewStatus;
     const liveIntent = state.kind === 'starting' || state.kind === 'live' || state.kind === 'paused';
     toggle.textContent = d[liveIntent ? 'cameraStop' : 'cameraStart'];
-    toggle.hidden = !!graphicsError;
+    toggle.hidden = !!graphicsError || sourceKind !== 'camera' || photoLoading;
+    freezeButton.textContent = d[sourceKind === 'frozen' ? 'seeResume' : 'seeFreeze'];
+    freezeButton.hidden = sourceKind === 'photo';
+    freezeButton.disabled = photoLoading || (sourceKind !== 'frozen' &&
+      (state.kind !== 'live' || !hasFrame || contextLost || !renderer));
+    get('camera-back').hidden = !photoAttempt && sourceKind !== 'photo';
+    photoInput.setAttribute('aria-label', d.seeUsePhoto);
+    const note = notice ?? (photoLoading ? 'seePhotoLoading' : undefined);
+    get('source-note').hidden = !note;
+    get('source-note').textContent = note ? d[note] : '';
     const message = get('camera-message');
     const error = state.kind === 'error';
     const cameraError = state.kind === 'error' ? state.error : undefined;
-    const showImage = state.kind === 'live' && hasFrame && !contextLost && !graphicsError;
+    const showImage = (sourceKind !== 'camera' && !!still || state.kind === 'live') && hasFrame && !contextLost && !graphicsError;
     image.hidden = !showImage;
     message.hidden = !!showImage;
     let key: TranslationKey = 'cameraStarting';
@@ -172,13 +247,15 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     else if (cameraError) key = errorKeys[cameraError];
     else if (state.kind === 'paused') key = 'cameraPaused';
     else if (state.kind === 'stopped') key = 'cameraStopped';
+    if (photoLoading && !still) key = 'seePhotoLoading';
+    else if (notice === 'seePhotoDecodeError' && !still) key = notice;
     get('camera-state').textContent = d[key];
     get('camera-hint').textContent = cameraError === 'denied' ? d.cameraPermissionHint : '';
-    get('camera-photo-note').hidden = !error && !graphicsError;
-    get('camera-retry').hidden = !error && !graphicsError;
+    get('camera-photo').hidden = photoLoading || (!error && !graphicsError && notice !== 'seePhotoDecodeError');
+    get('camera-retry').hidden = photoLoading || (!error && !graphicsError);
     get('strength-note').textContent = d[strength === 0 ? 'seeNoSimulation' : strength === 1 ? 'seeFullSimulation' : 'seePartialSimulation'];
     get('see-strength-value').textContent = Math.round(strength * 100) + '%';
-    canvas.setAttribute('aria-label', mode === 'original' ? d.seeOriginalStatus : d.seeView);
+    canvas.setAttribute('aria-label', get('see-status').textContent ?? d.seeView);
     divider.setAttribute('aria-label', d.seeDivider);
     divider.setAttribute('aria-valuenow', String(Math.round(split * 100)));
     divider.style.left = (split * 100) + '%';
@@ -200,12 +277,13 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     if (fpsTimer !== undefined) clearInterval(fpsTimer);
     fpsTimer = undefined;
     get('camera-fps').textContent = '—';
-    hasFrame = false;
+    hasFrame = !!still && sourceKind !== 'camera';
   }
 
   function failedGraphics(): void {
     graphicsError = 'cameraRenderError';
     controller.stop();
+    hasFrame = false;
     update();
   }
 
@@ -214,7 +292,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     const meter = new FrameRateMeter(performance.now());
     let measurable = false;
     stopFrames = watchVideoFrames(video, (countable) => {
-      if (disposed || document.hidden || !renderer || contextLost) return;
+      if (disposed || document.hidden || !renderer || contextLost || sourceKind !== 'camera' || photoLoading) return;
       try {
         const scale = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
         const width = Math.max(1, Math.round(video.videoWidth * scale));
@@ -240,11 +318,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
   }
 
   function initializeRenderer(): boolean {
-    if (renderer) {
-      renderer.dispose();
-      const replacement = canvas.cloneNode() as HTMLCanvasElement;
-      canvas.replaceWith(replacement);
-      canvas = replacement;
+    if (renderer || cpu) {
+      renderer?.dispose();
+      cpu?.dispose(); cpu = undefined;
+      replaceCanvas();
     }
     renderer = undefined;
     graphicsError = undefined;
@@ -254,8 +331,10 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
         if (disposed) return;
         contextLost = context === 'lost';
         hasFrame = false;
-        if (context === 'error') failedGraphics();
-        else update(); // A restored video texture is supplied by the next source frame.
+        if (context !== 'lost' && still) {
+          try { presentStill(); } catch { failedGraphics(); }
+        } else if (context === 'error') failedGraphics();
+        else update(); // A restored live texture is supplied by the next source frame.
       });
       return true;
     } catch {
@@ -265,17 +344,77 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     }
   }
 
+  function startCamera(): void {
+    photoGeneration++;
+    photoLoading = false;
+    photoAttempt = false;
+    notice = undefined;
+    controller.stop();
+    sourceKind = 'camera';
+    still = undefined;
+    hasFrame = false;
+    renderer?.clearSource();
+    if ((!renderer || cpu || contextLost || graphicsError) && !initializeRenderer()) return;
+    update();
+    void controller.start();
+  }
+
+  function freezeView(): void {
+    if (sourceKind === 'frozen') { startCamera(); return; }
+    if (!renderer || !hasFrame || contextLost || state.kind !== 'live' || photoLoading) return;
+    try {
+      const pixels = renderer.captureOriginal();
+      still = { pixels: new Uint8ClampedArray(pixels), width: canvas.width, height: canvas.height };
+      sourceKind = 'frozen';
+      notice = undefined;
+      controller.stop(); // The frame is already retained before every track is released.
+      presentStill();
+    } catch { notice = 'seeFreezeError'; update(); }
+  }
+
+  async function selectPhoto(): Promise<void> {
+    const file = photoInput.files?.[0];
+    photoInput.value = ''; // Selecting the same file again must still fire change.
+    if (!file) return;
+    const active = ++photoGeneration;
+    photoLoading = true;
+    photoAttempt = true;
+    notice = undefined;
+    controller.stop();
+    update();
+    try {
+      const decoded = await decodePhoto(file, renderer?.imageLimit ?? CPU_MAX_DIMENSION,
+        () => disposed || active !== photoGeneration);
+      if (!decoded || disposed || active !== photoGeneration) return;
+      still = decoded;
+      sourceKind = 'photo';
+      photoLoading = false;
+      graphicsError = undefined;
+      presentStill();
+    } catch {
+      if (!disposed && active === photoGeneration) { photoLoading = false; notice = 'seePhotoDecodeError'; update(); }
+    } finally {
+      if (!disposed && active === photoGeneration) { photoLoading = false; update(); }
+    }
+  }
+
   const controller = new CameraController({ video, onState(next) {
     state = next;
-    if (next.kind === 'live') beginFrames();
+    if (next.kind === 'live' && sourceKind === 'camera' && !photoLoading) beginFrames();
     else endFrames();
     update();
   } });
 
   toggle.addEventListener('click', () => {
     if (state.kind === 'starting' || state.kind === 'live' || state.kind === 'paused') controller.stop();
-    else void controller.start();
+    else startCamera();
   }, { signal });
+  freezeButton.addEventListener('click', freezeView, { signal });
+  get('camera-back').addEventListener('click', startCamera, { signal });
+  for (const id of ['photo-choose', 'camera-photo']) {
+    get(id).addEventListener('click', () => photoInput.click(), { signal });
+  }
+  photoInput.addEventListener('change', () => { void selectPhoto(); }, { signal });
   fullscreenButton.addEventListener('click', () => { void toggleFullscreen(); }, { signal });
   document.addEventListener('fullscreenchange', () => {
     if (disposed) return;
@@ -283,8 +422,7 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     update();
   }, { signal });
   get('camera-retry').addEventListener('click', () => {
-    if (graphicsError && !initializeRenderer()) return;
-    void controller.start();
+    startCamera();
   }, { signal });
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-type]')) {
     button.addEventListener('click', () => {
@@ -345,12 +483,15 @@ export function mountSee(root: HTMLElement, initialLanguage: Language) {
     setLanguage(next: Language) { language = next; update(); },
     dispose() {
       disposed = true;
+      photoGeneration++;
       if (document.fullscreenElement === screen) void document.exitFullscreen().catch(() => {});
       events.abort();
       observer.disconnect();
       controller.dispose();
       endFrames();
       renderer?.dispose();
+      cpu?.dispose();
+      still = undefined;
     },
   };
 }
