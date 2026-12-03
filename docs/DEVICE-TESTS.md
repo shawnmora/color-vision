@@ -80,3 +80,22 @@ Shawn reported Step 4 passing on **both family Android phones**: camera, all com
 - [ ] Deny camera access and use a photo instead. Cancel a file choice and choose the same photo again.
 - [ ] An unsupported image shows the clear error. A previous valid image remains usable; a new valid image can still be selected.
 - [ ] Leave See or choose Back to camera while a large photo opens: no late photo replaces the new view, and no camera remains active off-screen.
+
+## Step 6 implementation verification
+
+- GitHub Actions passed ESLint, TypeScript, the pinned Vite production build and **962 tests**, including **97 T3 cases** and two animation-frame scheduling checks. T3 covers all three types at every supported strength, version handling, missing/invalid fields, clamping/rounding, first duplicate wins, ignored fields, URL privacy, link precedence, replaceState, reload preferences, storage failures, translated payloads, native sharing/cancellation, copy fallback and clipboard denial.
+- Desktop Chromium, local bundle of the same source: an incoming Protan / 53 link opened Protan / 50 while retaining the saved Original mode. The URL became `#/see`; saved Tritan / 30 / Original remained unchanged with **zero settings writes**. Reload restored that saved view. Changing mode, type and strength produced three writes with their current combined values.
+- An unsupported version opened Deutan / 100 / Split, displayed the newer-version message and left the saved settings unchanged. With storage blocked, controls, photos and sharing remained usable.
+- Native-share success, cancellation and failure were exercised with injected browser services, as were clipboard success and denial. Shared payloads contained only translated approximation text and the canonical settings URL; generated URLs dropped the outer query. Clipboard success displayed Link copied; denial displayed a selectable link; native cancellation did not copy. Catalan payload wording was also checked in the UI. No messages were sent to another person.
+- Without WebGL, Back to camera stayed hidden after loading a photo. Five slider inputs in one browser task produced **one CPU draw**, using the final 80% setting. An unsupported image produced exactly one visible decode explanation, both with no previous photo and while preserving an existing photo. Console errors/warnings: none.
+- At 390 × 844, 844 × 390 and 320 × 640, the share controls and manual link caused no horizontal overflow; the preview remained visible while controls scrolled. The review screenshot uses the synthetic EXIF fixture and a simulated successful clipboard service. Native Android sharing and cross-phone opening remain unverified until the checklist below is completed.
+
+![Share this view and Link copied, using a synthetic photo](screenshots/see-share.jpg)
+
+## Step 6 phone checklist — pending
+
+- [ ] On each phone, change type, strength and compare mode. Reload or return from Home: all three return. Repeat with Original selected.
+- [ ] Share this view from the live camera, a frozen view and a photo. The shared content contains approximation text and a settings-only link; it contains no image or language.
+- [ ] Open the link on the other phone: its type and strength win, while that phone keeps its own compare mode. Reload before changing a control: its earlier saved preferences return. Change a control, reload: the new combined settings return.
+- [ ] Try `#/see?t=protan&s=53`: it opens Protan / 50 and clears the query. Try `#/see?v=2&t=protan&s=20`: it opens defaults with the newer-version message.
+- [ ] Confirm native Android sharing works; cancel it without an unwanted copy. Where native sharing is unavailable, confirm Link copied and paste the link into another app. Blocked storage/clipboard remain desktop-tested unless reproduced on a phone.

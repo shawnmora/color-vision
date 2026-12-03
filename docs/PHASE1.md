@@ -117,7 +117,7 @@ The settings go in the URL fragment (after `#`), which browsers never send to th
 
 | Field | Values | Missing or invalid |
 | --- | --- | --- |
-| `v` | Format version. Phase 1 writes `1`. | Missing: treat as `1`. Not a whole number, or higher than this app knows: ignore `t` and `s`, open See with the defaults, and show "This link was made by a newer version. Showing the default view." |
+| `v` | Format version. Phase 1 writes `1`. | Missing: treat as `1`. Unknown (including a non-whole number), or higher than this app knows: ignore `t` and `s`, open See with the defaults, and show "This link was made by a newer version. Showing the default view." |
 | `t` | `protan`, `deutan`, `tritan` (lowercase) | Use the default (`deutan`) |
 | `s` | 0–100 | Not a number: use the default (100). Out of range: clamp to 0–100. Otherwise round to the nearest 10. |
 
